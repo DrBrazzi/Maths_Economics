@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mathematics for Economics: interactive classroom materials</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js" defer></script>
+<style>
+:root{
+  --paper:#F5F8FC; --grid:#DCE5F2; --ink:#1B2540; --muted:#55607A;
+  --curve:#2459C9; --mark:#B5186B; --ok:#1C7A4E; --panel:#FFFFFF; --line:#C9D4E6;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1626; --grid:#1B2640; --ink:#E5EBF5; --muted:#9AA6BF;
+    --curve:#6E9BFF; --mark:#FF6FB0; --ok:#4FD198; --panel:#16203A; --line:#2B3858;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1626; --grid:#1B2640; --ink:#E5EBF5; --muted:#9AA6BF;
+  --curve:#6E9BFF; --mark:#FF6FB0; --ok:#4FD198; --panel:#16203A; --line:#2B3858;
+  color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 4rem); scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{
+  margin:0; color:var(--ink); background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px, transparent 1px),linear-gradient(90deg,var(--grid) 1px, transparent 1px);
+  background-size:24px 24px;
+  font-family:"Atkinson Hyperlegible", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size:1.0625rem; line-height:1.55;
+}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--paper)}
+a{color:var(--curve)}
+:focus-visible{outline:3px solid var(--mark); outline-offset:2px}
+nav{
+  position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--paper);
+  border-bottom:1px solid var(--line);
+}
+nav ul{display:flex; gap:.25rem 1.25rem; flex-wrap:wrap; list-style:none; margin:0 auto; padding:.7rem 1.25rem; max-width:62rem}
+nav a{text-decoration:none; color:var(--muted); font-weight:700; font-size:.95rem}
+nav a:hover{color:var(--ink)}
+main{max-width:62rem; margin:0 auto; padding:0 1.25rem 4rem}
+header.hero{padding:3.5rem 0 2rem; max-width:44rem}
+.hero h1{font-size:clamp(2rem,5vw,3.1rem); line-height:1.08; margin:0 0 1rem; letter-spacing:-.01em}
+.hero p{margin:.4rem 0; color:var(--muted); max-width:40rem}
+.hero .who{color:var(--ink); font-weight:700}
+section.act{margin:3rem 0; padding-top:1rem; border-top:2px solid var(--ink)}
+.act h2{font-size:1.75rem; line-height:1.2; margin:.6rem 0 .3rem}
+.method{color:var(--mark); font-weight:700; margin:0}
+.prose{max-width:44rem}
+.lab{
+  display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:1.25rem;
+  background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:1rem; margin:1.25rem 0;
+}
+@media (max-width:760px){.lab{grid-template-columns:1fr}}
+canvas{width:100%; height:340px; display:block; border-radius:4px}
+.controls label{display:block; font-weight:700; font-size:.95rem; margin:.7rem 0 .15rem}
+.controls input[type=range]{width:100%; accent-color:var(--curve)}
+.readout{margin-top:.9rem; font-variant-numeric:tabular-nums; font-size:.97rem}
+.readout b{color:var(--ink)}
+.readout .good{color:var(--ok); font-weight:700}
+.readout .bad{color:var(--mark); font-weight:700}
+ol.tasks{padding-left:1.3rem; max-width:44rem}
+ol.tasks li{margin:.45rem 0}
+details{border-left:3px solid var(--curve); padding:.3rem 0 .3rem 1rem; margin:1rem 0; max-width:44rem}
+summary{cursor:pointer; font-weight:700; color:var(--curve)}
+.note{font-size:.95rem; color:var(--muted); max-width:44rem}
+table.mx{border-collapse:collapse; margin:.6rem 0; font-variant-numeric:tabular-nums}
+table.mx td{padding:.15rem .6rem; text-align:right}
+table.mx td.sep{border-left:2px solid var(--ink)}
+table.mx{border-left:2px solid var(--ink); border-right:2px solid var(--ink)}
+.votes{display:flex; gap:.5rem; flex-wrap:wrap; margin:.5rem 0}
+button{
+  font:inherit; font-weight:700; font-size:.95rem; cursor:pointer; color:var(--ink);
+  background:var(--paper); border:1px solid var(--line); border-radius:4px; padding:.45rem .8rem;
+}
+button[aria-pressed="true"]{background:var(--curve); color:var(--paper); border-color:var(--curve)}
+.experts{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1.25rem 0}
+@media (max-width:760px){.experts{grid-template-columns:1fr}}
+.expert{border:1px solid var(--line); background:var(--panel); padding:.9rem 1rem; border-radius:6px}
+.expert h3{margin:0 0 .35rem; font-size:1.1rem}
+.expert p{margin:.3rem 0; font-size:.97rem}
+.sentence{font-size:1.15rem; background:var(--panel); border:1px dashed var(--mark); padding:.8rem 1rem; max-width:44rem; border-radius:6px}
+textarea{width:100%; min-height:9rem; font:inherit; font-size:.95rem; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:4px; padding:.6rem}
+select,input[type=text]{font:inherit; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:4px; padding:.35rem .5rem; width:100%}
+.howto{margin:1rem 0 2rem; max-width:44rem}
+.howto h2{font-size:1.4rem; margin:.4rem 0}
+.block{margin-top:3.5rem}
+.blocklabel{margin:0; color:var(--muted); font-weight:700; text-transform:none; letter-spacing:.02em}
+.blocktitle{font-size:clamp(1.6rem,3.5vw,2.2rem); margin:.1rem 0 0; line-height:1.15}
+.block section.act{margin-top:1.5rem}
+.printbtn{margin-top:.2rem}
+.worksheet{display:none}
+@media print{
+  body{background:#fff; color:#000}
+  body.printing nav, body.printing main > :not(.worksheet), body.printing footer{display:none !important}
+  body.printing .worksheet{display:none}
+  body.printing .worksheet.active{display:block; font-size:12pt}
+  .worksheet .card{border:1px dashed #000; padding:.6rem .8rem; margin:.6rem 0; break-inside:avoid}
+  .worksheet .space{height:14cm; border:1px solid #999; margin-top:.8rem}
+}
+.cact{margin:1.6rem 0; padding:1rem 0 .4rem; border-top:1px solid var(--line)}
+.cact h3{font-size:1.3rem; margin:.3rem 0 .2rem; line-height:1.25}
+.meta{color:var(--muted); font-size:.95rem; margin:.1rem 0 .4rem}
+.dl{max-width:44rem; margin:.35rem 0; font-size:.98rem}
+.cact .lab canvas{height:300px}
+.course{margin-top:4.5rem}
+.courselabel{margin:0; color:var(--mark); font-weight:700}
+.coursetitle{font-size:clamp(2.1rem,5vw,3rem); margin:.1rem 0 .6rem; line-height:1.05}
+.toc{list-style:none; padding:0; margin:0 0 1rem; display:flex; flex-wrap:wrap; gap:.4rem .9rem}
+.toc a{font-weight:700; text-decoration:none}
+footer{max-width:62rem; margin:0 auto; padding:2rem 1.25rem 3rem; color:var(--muted); font-size:.92rem; border-top:1px solid var(--line)}
+mjx-container{max-width:100%; overflow-x:auto; overflow-y:hidden}
+</style>
+</head>
+<body>
+<nav aria-label="Courses">
+  <ul>
+    <li><a href="#how">How to use</a></li>
+    <li><a href="#maths1">Mathematics I</a></li>
+    <li><a href="#maths2">Mathematics II</a></li>
+    <li><a href="#across">Personalised practice</a></li>
+  </ul>
+</nav>
+<main>
+<header class="hero">
+  <h1>Mathematics for Economics, made visible</h1>
+  <p class="who">Federico Brazzi Staccoli Castracane, Departamento de Economía, Universidad Carlos III de Madrid</p>
+  <p>Interactive materials and classroom activities for first-year mathematics courses taught in English. Each activity starts from a question, lets you explore it before the formal treatment, and ends with the rigour expected in the exam.</p>
+  <p>Materiales interactivos para las asignaturas de matemáticas de primer curso impartidas en inglés.</p>
+</header>
+<section class="howto" id="how">
+  <h2>How to use this page</h2>
+  <p>The activities are grouped by course, Mathematics I and Mathematics II, and within each course by blocks. The interactive ones follow the same steps:</p>
+  <ol class="tasks">
+    <li><b>Start with the question.</b> Read it and make a first guess before touching anything.</li>
+    <li><b>Explore.</b> Move the sliders and watch what changes. Write down what you notice.</li>
+    <li><b>Work on the tasks</b>, alone or in your group, as indicated in class.</li>
+    <li><b>Only then open the solution</b>, and compare it with your own reasoning: the exam asks for the complete argument, not just the result.</li>
+  </ol>
+  <p>Some sessions combine two short activities; every session closes with a three-minute exit ticket. AI tools are used only where an activity says so, and you should always state where and how you used them.</p>
+  <p class="note">Worksheets for the group activities can be printed with the button at the top of each activity.</p>
+</section>
+<section class="course" id="maths1">
+<p class="courselabel">Course</p>
+<h2 class="coursetitle">Mathematics I</h2>
+<ul class="toc"><li><a href="#functions">Functions</a></li><li><a href="#limits">Limits and continuity</a></li><li><a href="#derivatives">Derivatives</a></li><li><a href="#taylor">Taylor polynomials</a></li><li><a href="#integrals">Integrals</a></li><li><a href="#linear">Linear algebra</a></li></ul>
+<div class="block" id="functions">
+<p class="blocklabel">Block 1</p>
+<h2 class="blocktitle">Functions, domain, range and inverses</h2>
+<article class="cact" id="a1-1">
+  <p class="method">AI as a modelling partner</p>
+  <h3>1.1 The domain that breaks the model</h3>
+  <p class="meta">40 min · pairs · Claude or ChatGPT, Desmos</p>
+  <ol class="tasks"><li>Ask an AI to build a demand function \(q=D(p)\) and a cost function \(C(q)\) for a product of your choice.</li><li>Plot both in Desmos and look for values where the model stops making economic sense: negative quantities, negative prices, division by zero.</li><li>Write the natural domain, then the economic domain, and fix the formula or restrict the domain.</li><li>Compute the range of the corrected function and explain it in words.</li></ol>
+  <p class="dl"><b>Deliverable.</b> one slide with the original function, the failure points, the corrected domain and range.</p>
+  <p class="dl"><b>Assessment.</b> correct domain and range (50%), quality of the economic justification (50%).</p>
+</article>
+<article class="cact" id="a1-2">
+  <p class="method">Critical reading of real data</p>
+  <h3>1.2 Misleading graph hunt</h3>
+  <p class="meta">35 min · teams of 3–4 · Eurostat, INE, newspaper graphs, Desmos</p>
+  <ol class="tasks"><li>Each team receives two real graphs: one honest, one distorted (truncated axis, odd scale, hidden domain).</li><li>Identify the domain and range as shown, then what the data actually support.</li><li>Redraw the graph in Desmos with an honest scale.</li><li>Present the “before and after” in 90 seconds.</li></ol>
+  <p class="dl"><b>Deliverable.</b> redrawn graph plus a three-line critique.</p>
+  <p class="dl"><b>Assessment.</b> peer vote on the best catch, plus a short rubric for mathematical accuracy.</p>
+</article>
+<article class="cact" id="a1-3">
+  <p class="method">Guided discovery</p>
+  <h3>1.3 Demand and price: building the inverse</h3>
+  <p class="meta">30 min · pairs · Desmos, worksheet</p>
+  <ol class="tasks"><li>Given \(q=120-4p\), and then \(q=\dfrac{100}{p+1}\), compute \(p=D^{-1}(q)\) algebraically.</li><li>Plot \(f\), \(f^{-1}\) and \(y=x\) and verify the mirror symmetry (use the explorer below).</li><li>Test a non-injective function, \(q=(p-5)^2\), and find the largest interval on which an inverse exists.</li><li>Explain in one sentence why economists often write price as a function of quantity.</li></ol>
+  <p class="dl"><b>Deliverable.</b> worksheet with algebra, graphs and the injectivity discussion.</p>
+  <p class="dl"><b>Assessment.</b> exit ticket: “Does \(f(x)=x^2+1\) have an inverse on \(\mathbb{R}\)? On \([0,\infty)\)?”</p>
+  <div class="lab"><canvas id="cvInv" role="img" aria-label="Function, its inverse and the line y = x"></canvas><div class="controls"><label for="invf">Function</label><select id="invf"><option value="0">q = 120 − 4p</option><option value="1">q = 100/(p + 1)</option><option value="2">q = (p − 5)², p ≥ 5</option></select><div class="readout" id="roInv" aria-live="polite"></div></div></div>
+  <details><summary>Show the solution</summary><p>\(q=120-4p \Rightarrow p=30-\dfrac{q}{4}\); \(q=\dfrac{100}{p+1}\Rightarrow p=\dfrac{100}{q}-1\) for \(q>0\).</p><p>\(q=(p-5)^2\) is not injective on \(\mathbb{R}\); it is injective on \((-\infty,5]\) and on \([5,\infty)\), where \(p=5+\sqrt{q}\). Exit ticket: no on \(\mathbb{R}\), yes on \([0,\infty)\), with inverse \(\sqrt{x-1}\) for \(x\ge 1\).</p></details>
+</article>
+<article class="cact" id="a1-4">
+  <p class="method">Gamification</p>
+  <h3>1.4 Escape room “Black Friday”</h3>
+  <p class="meta">45 min · teams of 4 · Genially or Google Forms with locked sections</p>
+  <ol class="tasks"><li>Five puzzles, each unlocked by the numeric answer of the previous one.</li><li>Themes: natural domain, range from a graph, composition \(f\circ g\), inverse of a price function, and a final “find the error” puzzle.</li><li>Teams have 40 minutes; hints cost time penalties.</li><li>The first team to open the last lock wins.</li></ol>
+  <p class="dl"><b>Deliverable.</b> completed digital room and a one-line justification per answer.</p>
+  <p class="dl"><b>Assessment.</b> completion time plus accuracy of the justifications.</p>
+</article>
+</div>
+<div class="block" id="limits">
+<p class="blocklabel">Block 2</p>
+<h2 class="blocktitle">Limits and continuity</h2>
+<article class="cact" id="a2-1">
+  <p class="method">Visual conjecture, then proof</p>
+  <h3>2.1 Average cost at infinity</h3>
+  <p class="meta">35 min · pairs · GeoGebra or the explorer below</p>
+  <ol class="tasks"><li>Given \(C(q)=500+20q+0.5q^2\), define the average cost \(AC(q)=C(q)/q\).</li><li>Move the slider to large \(q\) and conjecture the behaviour of \(AC(q)\).</li><li>Compute the limits as \(q\to 0^+\) and \(q\to\infty\), and find the vertical and oblique asymptotes.</li><li>Interpret each limit economically: dilution of the fixed cost and rising marginal cost.</li></ol>
+  <p class="dl"><b>Deliverable.</b> graph plus a short written interpretation.</p>
+  <p class="dl"><b>Assessment.</b> correct limits (60%), economic interpretation (40%).</p>
+  <div class="lab"><canvas id="cvAC" role="img" aria-label="Average cost curve with its asymptotes"></canvas><div class="controls"><label for="acq">Output \(q\): <span id="acqv"></span></label><input id="acq" type="range" min="1" max="120" step="1" value="10"><div class="readout" id="roAC" aria-live="polite"></div></div></div>
+  <details><summary>Show the solution</summary><p>\(AC(q)=\dfrac{500}{q}+20+0.5q\). As \(q\to0^+\), \(AC\to+\infty\): vertical asymptote \(q=0\). As \(q\to\infty\), \(AC\to+\infty\) and \(AC(q)-(0.5q+20)=\dfrac{500}{q}\to0\): oblique asymptote \(y=0.5q+20\). The minimum is at \(q=\sqrt{1000}\approx31.6\), where \(AC\approx51.6\).</p></details>
+</article>
+<article class="cact" id="a2-2">
+  <p class="method">Peer instruction</p>
+  <h3>2.2 Peer instruction on limits</h3>
+  <p class="meta">30 min · whole class, then pairs · Wooclap or Mentimeter</p>
+  <ol class="tasks"><li>Show a conceptual question, for example “Is \(\infty/\infty\) always equal to 1?” or “Can a graph cross its horizontal asymptote?”</li><li>Students vote individually, without discussion.</li><li>They discuss with a neighbour for two minutes and vote again.</li><li>Reveal the result and explain the reasoning behind the correct option. Repeat with four or five questions.</li></ol>
+  <p class="dl"><b>Deliverable.</b> voting data, using the before and after shift as feedback.</p>
+  <p class="dl"><b>Assessment.</b> formative only; track the percentage of correct answers before and after discussion.</p>
+</article>
+<article class="cact" id="a2-3">
+  <p class="method">Critical use of AI</p>
+  <h3>2.3 Debug the AI: L’Hôpital edition</h3>
+  <p class="meta">40 min · pairs · AI-generated solutions, printed or on screen</p>
+  <ol class="tasks"><li>Five limit solutions written by an AI contain two or three planted errors: L’Hôpital applied to a non-indeterminate form, the quotient differentiated instead of numerator and denominator separately, a one-sided limit ignored.</li><li>Act as reviewers: mark each step correct or incorrect.</li><li>Rewrite the wrong steps and state which hypothesis was violated.</li><li>Class discussion: when is L’Hôpital legitimate?</li></ol>
+  <p class="dl"><b>Deliverable.</b> an annotated review report.</p>
+  <p class="dl"><b>Assessment.</b> number of errors found and quality of the corrections.</p>
+</article>
+<article class="cact" id="a2-4">
+  <p class="method">Real-world modelling</p>
+  <h3>2.4 Tiered prices and continuity</h3>
+  <p class="meta">40 min · teams of 3 · Desmos, real tariff tables (mobile plans, Spanish IRPF brackets)</p>
+  <ol class="tasks"><li>Model a piecewise tariff or the IRPF tax schedule as a function.</li><li>Test continuity at every threshold using one-sided limits.</li><li>Locate any jump and explain who gains or loses at it. For IRPF, check also the marginal rate: is it continuous?</li><li>Propose a modified, continuous version of any discontinuous tariff and compare the two graphs.</li></ol>
+  <p class="dl"><b>Deliverable.</b> piecewise function, graph and a five-line policy recommendation.</p>
+  <p class="dl"><b>Assessment.</b> correct continuity analysis (60%), quality of the proposal (40%).</p>
+  <details><summary>Show the solution</summary><p>Tariffs with a fixed price per tier usually jump at each threshold. The IRPF, built on marginal rates, gives a tax that is continuous at every threshold but not differentiable there: the jump appears in the marginal rate, that is, in the derivative. Discovering why the tax was designed this way is the key point of the discussion.</p></details>
+</article>
+</div>
+<div class="block" id="derivatives">
+<p class="blocklabel">Block 3</p>
+<h2 class="blocktitle">Derivatives</h2>
+<section class="act" id="can">
+  <p class="method">Problem-based learning</p>
+  <h2>3.1 How little aluminium does a 330 ml can need?</h2>
+  <p><button type="button" class="printbtn" data-ws="ws-can">Print worksheet</button></p>
+  <div class="prose">
+    <p>A company produces cylindrical cans of 330 ml. It wants to use as little aluminium as possible. Before using any calculus, explore the problem: choose a radius, the height is forced by the volume, and the total surface area follows.</p>
+  </div>
+  <div class="lab">
+    <canvas id="cvC" aria-label="Surface area as a function of radius, with a sketch of the can" role="img"></canvas>
+    <div class="controls">
+      <label for="r">Radius \(r\) in cm: <span id="rv"></span></label>
+      <input id="r" type="range" min="1.5" max="8" step="0.01" value="2.5">
+      <div class="readout" id="roC" aria-live="polite"></div>
+    </div>
+  </div>
+  <ol class="tasks">
+    <li>Write the height \(h\) as a function of \(r\) using the volume, and the area \(A\) as a function of \(r\) alone.</li>
+    <li>Use the slider to estimate the best radius. What is special about the shape of the optimal can?</li>
+    <li>Prove your estimate with the derivative and check that it is a minimum.</li>
+    <li>Real cans are taller than the optimum. In your group, list two reasons the model leaves out.</li>
+  </ol>
+  <details>
+    <summary>Show the analysis</summary>
+    <p>\(\pi r^2 h = 330 \Rightarrow h=\dfrac{330}{\pi r^2}\), so \(A(r)=2\pi r^2+\dfrac{660}{r}\).</p>
+    <p>\(A'(r)=4\pi r-\dfrac{660}{r^2}=0 \Rightarrow r^3=\dfrac{165}{\pi}\Rightarrow r^*\approx 3.745\) cm, \(h^*\approx 7.49\) cm \(=2r^*\), \(A^*\approx 264.4\) cm².</p>
+    <p>\(A''(r)=4\pi+\dfrac{1320}{r^3}>0\), so it is a minimum: the optimal can is as tall as it is wide.</p>
+  </details>
+  <p class="note">In class: groups work on the open question first; results are compared and discussed in the next session, or set as homework when time is short (Hmelo-Silver, 2004).</p>
+</section>
+<article class="cact" id="a3-2">
+  <p class="method">From data to the derivative</p>
+  <h3>3.2 Marginal cost comes alive</h3>
+  <p class="meta">45 min · pairs · Excel or Python in Google Colab, a small cost dataset</p>
+  <ol class="tasks"><li>Start from a table of production levels and total costs.</li><li>Compute the difference quotient \(\Delta C/\Delta q\) for decreasing step sizes.</li><li>Fit a smooth function and compute \(C'(q)\) analytically.</li><li>Compare numerical and analytical values and interpret marginal cost at a specific output.</li></ol>
+  <p class="dl"><b>Deliverable.</b> spreadsheet or notebook with a comparison table and a short interpretation.</p>
+  <p class="dl"><b>Assessment.</b> accuracy of the derivative and quality of the interpretation.</p>
+</article>
+<article class="cact" id="a3-3">
+  <p class="method">Case-based learning</p>
+  <h3>3.3 Elasticity detectives</h3>
+  <p class="meta">40 min · teams of 3 · price data from fuel, streaming services or airlines; Desmos</p>
+  <ol class="tasks"><li>Each team gets a demand function or price–quantity data for a real product.</li><li>Compute the point elasticity \(E=\dfrac{dq}{dp}\cdot\dfrac{p}{q}\).</li><li>Classify demand as elastic, inelastic or unit-elastic at the current price.</li><li>Decide whether a price increase raises or lowers revenue, and defend it.</li></ol>
+  <p class="dl"><b>Deliverable.</b> a one-page “consulting memo” with calculation and recommendation.</p>
+  <p class="dl"><b>Assessment.</b> correct derivative and elasticity (60%), clarity of the recommendation (40%).</p>
+  <div class="lab"><canvas id="cvEl" role="img" aria-label="Revenue as a function of price, with the current point"></canvas><div class="controls"><p class="note" style="margin:.2rem 0">Demand \(q=100-2p\)</p><label for="elp">Price \(p\): <span id="elpv"></span></label><input id="elp" type="range" min="1" max="49" step="0.5" value="15"><div class="readout" id="roEl" aria-live="polite"></div></div></div>
+</article>
+<article class="cact" id="a3-4">
+  <p class="method">Cooperative problem solving</p>
+  <h3>3.4 Profit-maximisation pitch</h3>
+  <p class="meta">50 min · teams of 4 · worksheet, Desmos, timer</p>
+  <ol class="tasks"><li>Each team is assigned a fictional firm with its own \(R(q)\) and \(C(q)\).</li><li>Find the optimal output from \(\pi'(q)=0\), that is \(R'(q)=C'(q)\), and verify it with the second derivative.</li><li>Check the result graphically in Desmos.</li><li>Give a two-minute pitch to the “investors” (the other teams), who vote.</li></ol>
+  <p class="dl"><b>Deliverable.</b> a one-slide pitch with the maximum profit and the optimal output.</p>
+  <p class="dl"><b>Assessment.</b> correctness (50%), use of the second-derivative test (20%), clarity of the pitch (30%).</p>
+</article>
+<article class="cact" id="a3-5">
+  <p class="method">Retrieval practice</p>
+  <h3>3.5 Derivative memory game</h3>
+  <p class="meta">25 min · groups of 4 · printed cards or Quizlet / Wordwall</p>
+  <ol class="tasks"><li>Use a deck of function cards and a deck of derivative cards.</li><li>Level 1: basic rules (power, exponential, logarithm). Level 2: product, quotient and chain rule.</li><li>Flip two cards per turn to find matching pairs; every match must be justified aloud.</li><li>A timer adds pressure in Level 2.</li></ol>
+  <p class="dl"><b>Deliverable.</b> none: this is retrieval practice.</p>
+  <p class="dl"><b>Assessment.</b> formative; note which rules cause the most mismatches.</p>
+</article>
+</div>
+<div class="block" id="taylor">
+<p class="blocklabel">Block 4</p>
+<h2 class="blocktitle">Taylor polynomials of order 1 and 2</h2>
+<article class="cact" id="a4-1">
+  <p class="method">Estimation and error analysis</p>
+  <h3>4.1 Quick estimates without a calculator</h3>
+  <p class="meta">35 min · pairs · paper, then Python or WolframAlpha to check</p>
+  <ol class="tasks"><li>Estimate \(\sqrt{101}\), \(\ln(1.05)\) and \(e^{0.1}\) with Taylor polynomials of order 1 and then order 2, around a convenient point.</li><li>Compute the absolute error of each estimate.</li><li>Compare how the error changes between order 1 and order 2.</li><li>State a rule of thumb about the distance from the expansion point.</li></ol>
+  <p class="dl"><b>Deliverable.</b> table of estimates, true values and errors.</p>
+  <p class="dl"><b>Assessment.</b> correct polynomials (60%), error analysis (40%).</p>
+  <details><summary>Show the solution</summary><table class="mx" style="border:none"><tr><td></td><td>Order 1</td><td>Order 2</td><td>True value</td></tr><tr><td>\(\sqrt{101}\), at 100</td><td>10.05</td><td>10.049875</td><td>10.049876</td></tr><tr><td>\(\ln(1.05)\), at 1</td><td>0.05</td><td>0.04875</td><td>0.048790</td></tr><tr><td>\(e^{0.1}\), at 0</td><td>1.1</td><td>1.105</td><td>1.105171</td></tr></table><p>The order-2 term reduces the error by one or two orders of magnitude when the point is close to the expansion point.</p></details>
+</article>
+<article class="cact" id="a4-2">
+  <p class="method">Economic interpretation</p>
+  <h3>4.2 Approximating utility</h3>
+  <p class="meta">40 min · pairs · Desmos</p>
+  <ol class="tasks"><li>Take a utility function such as \(u(w)=\ln w\) or \(\sqrt{w}\).</li><li>Build \(T_1\) and \(T_2\) at a wealth level \(w_0\).</li><li>Interpret \(u'(w_0)\) as marginal utility and the sign of \(u''(w_0)\) as diminishing marginal utility, and connect it to risk aversion.</li><li>Compare a sure payoff with a 50/50 gamble using the quadratic approximation.</li></ol>
+  <p class="dl"><b>Deliverable.</b> graph with \(u\), \(T_1\), \(T_2\) and a short written interpretation.</p>
+  <p class="dl"><b>Assessment.</b> correct expansion (50%), economic reading of concavity (50%).</p>
+</article>
+<article class="cact" id="a4-3">
+  <p class="method">Competitive exploration</p>
+  <h3>4.3 The approximation challenge</h3>
+  <p class="meta">30 min · teams of 3 · Desmos or the explorer below</p>
+  <ol class="tasks"><li>Each team receives a function: \(e^x\), \(\ln(1+x)\) or \(1/(1-x)\).</li><li>Overlay \(f\), \(T_1\) and \(T_2\) and move the expansion point.</li><li>Challenge: find the widest interval where \(|f-T_2|<0.01\).</li><li>Compare intervals across teams and discuss what makes an approximation “good”.</li></ol>
+  <p class="dl"><b>Deliverable.</b> screenshot of the graph with the interval written on it.</p>
+  <p class="dl"><b>Assessment.</b> the widest valid interval wins; teams justify it numerically.</p>
+  <div class="lab"><canvas id="cvTay" role="img" aria-label="Function with its Taylor polynomials of order 1 and 2"></canvas><div class="controls"><label for="tf">Function</label><select id="tf"><option value="0">eˣ</option><option value="1">ln(1 + x)</option><option value="2">1/(1 − x)</option></select><label for="tx0">Expansion point \(x_0\): <span id="tx0v"></span></label><input id="tx0" type="range" min="-0.5" max="0.5" step="0.05" value="0"><div class="readout" id="roTay" aria-live="polite"></div></div></div>
+</article>
+<article class="cact" id="a4-4">
+  <p class="method">Application to finance</p>
+  <h3>4.4 Taylor in finance: bond prices</h3>
+  <p class="meta">45 min · pairs · Excel or Python</p>
+  <ol class="tasks"><li>Start from a bond price formula \(P(y)\) as a function of the yield \(y\).</li><li>Compute \(P(y_0)\), \(P'(y_0)\) and \(P''(y_0)\).</li><li>Build the order-2 approximation and identify the terms as duration (first order) and convexity (second order).</li><li>Test it for yield shocks of ±0.5%, ±1% and ±2%, and plot the error.</li></ol>
+  <p class="dl"><b>Deliverable.</b> spreadsheet or notebook with the approximation and the error plot.</p>
+  <p class="dl"><b>Assessment.</b> correct derivatives, interpretation of duration and convexity, and error discussion.</p>
+</article>
+</div>
+<div class="block" id="integrals">
+<p class="blocklabel">Block 5</p>
+<h2 class="blocktitle">Integrals and areas</h2>
+<article class="cact" id="a5-1">
+  <p class="method">Visualisation and policy analysis</p>
+  <h3>5.1 Consumer and producer surplus</h3>
+  <p class="meta">45 min · pairs · GeoGebra or the explorer below</p>
+  <ol class="tasks"><li>Given demand and supply functions, find the equilibrium \((p^*,q^*)\).</li><li>Set up the integrals for consumer and producer surplus.</li><li>Compute them with Barrow’s rule and check them against the shaded areas.</li><li>Add a price ceiling below \(p^*\) and recompute the surplus loss.</li></ol>
+  <p class="dl"><b>Deliverable.</b> graph and worked solution.</p>
+  <p class="dl"><b>Assessment.</b> correct setup (40%), correct calculation (40%), interpretation of the loss (20%).</p>
+  <div class="lab"><canvas id="cvSur" role="img" aria-label="Consumer and producer surplus with an optional price ceiling"></canvas><div class="controls"><p class="note" style="margin:.2rem 0">Demand \(p=100-q\), supply \(p=20+q\)</p><label for="ceil">Price ceiling: <span id="ceilv"></span></label><input id="ceil" type="range" min="30" max="60" step="1" value="60"><div class="readout" id="roSur" aria-live="polite"></div></div></div>
+</article>
+<article class="cact" id="a5-2">
+  <p class="method">Data-driven learning</p>
+  <h3>5.2 Measuring inequality: Lorenz curve and Gini index</h3>
+  <p class="meta">50 min · teams of 3 · INE or Eurostat income data, Excel or Python</p>
+  <ol class="tasks"><li>Download income distribution data by decile or quintile.</li><li>Build the cumulative shares and fit a simple function \(L(x)\), for example \(x^k\).</li><li>Compute the area between the line of equality and the Lorenz curve.</li><li>Obtain \(G=1-2\int_0^1 L(x)\,dx\) and compare two countries or years.</li></ol>
+  <p class="dl"><b>Deliverable.</b> chart plus a five-line comparison of inequality.</p>
+  <p class="dl"><b>Assessment.</b> correct integral (50%), data handling (25%), interpretation (25%).</p>
+  <details><summary>Show the solution</summary><p>For \(L(x)=x^k\): \(\int_0^1 x^k\,dx=\dfrac{1}{k+1}\), so \(G=\dfrac{k-1}{k+1}\). A larger \(k\) means a more bowed curve and more inequality.</p></details>
+</article>
+<article class="cact" id="a5-3">
+  <p class="method">From approximation to the exact value</p>
+  <h3>5.3 Riemann sums by hand and by code</h3>
+  <p class="meta">40 min · pairs · Excel or Python, GeoGebra or the explorer below</p>
+  <ol class="tasks"><li>Take \(f(x)=x^2\) on \([0,2]\).</li><li>Compute left, right and midpoint sums with \(n=4\), 10 and 100 rectangles.</li><li>Compare each with the exact value from Barrow’s rule.</li><li>Plot the error against \(n\) and describe the convergence rate.</li></ol>
+  <p class="dl"><b>Deliverable.</b> table of sums and a plot of the error.</p>
+  <p class="dl"><b>Assessment.</b> correct computations and a clear explanation of why the sums converge.</p>
+  <div class="lab"><canvas id="cvRie" role="img" aria-label="Riemann sum rectangles under y = x squared"></canvas><div class="controls"><label for="rn">Rectangles \(n\): <span id="rnv"></span></label><input id="rn" type="range" min="1" max="100" step="1" value="4"><label for="rm">Rule</label><select id="rm"><option value="0">Left</option><option value="1">Right</option><option value="2">Midpoint</option></select><div class="readout" id="roRie" aria-live="polite"></div></div></div>
+</article>
+<article class="cact" id="a5-4">
+  <p class="method">Critical use of AI</p>
+  <h3>5.4 From integral to cash flow</h3>
+  <p class="meta">45 min · pairs · Excel or Python, an AI assistant as “consultant”</p>
+  <ol class="tasks"><li>Model a continuous revenue stream \(R(t)=100+5t\) (thousand euros per year) over 10 years.</li><li>Compute the total revenue \(\int_0^{10}R(t)\,dt\).</li><li>Compute the present value \(PV=\int_0^{10}R(t)e^{-rt}\,dt\) with \(r=4\%\), using integration by parts.</li><li>Ask the AI to verify the result and note any disagreement; find out who is right and why.</li></ol>
+  <p class="dl"><b>Deliverable.</b> a report with both integrals, the present value and a note on the AI check.</p>
+  <p class="dl"><b>Assessment.</b> correct technique (50%), correct numeric result (30%), critical use of the AI (20%).</p>
+  <details><summary>Show the solution</summary><p>\(\int_0^{10}(100+5t)\,dt=1000+250=1250\) thousand euros.</p><p>\(PV=100\,\dfrac{1-e^{-0.4}}{0.04}+5\,\dfrac{1-e^{-0.4}(1+0.4)}{0.04^2}\approx 824.2+192.4\approx 1016.5\) thousand euros.</p></details>
+</article>
+</div>
+<div class="block" id="linear">
+<p class="blocklabel">Block 6</p>
+<h2 class="blocktitle">Linear algebra</h2>
+<section class="act" id="rouche">
+  <p class="method">Flipped classroom with peer instruction</p>
+  <h2>6.1 For which values of \(k\) does the system have a solution?</h2>
+  <div class="prose">
+    <p>Before class, watch the video on the Rouché–Frobenius theorem and Gaussian elimination. In class, consider</p>
+    <p>\[\begin{cases} kx+y+z=1\\ x+ky+z=1\\ x+y+kz=1\end{cases}\]</p>
+    <p><b>Vote first, on your own.</b> Then explain your vote to your partner and try to convince each other.</p>
+  </div>
+  <div class="votes" role="group" aria-label="Your vote for k = 1">
+    <span>For \(k=1\) the system is:</span>
+    <button type="button" data-vote="det">Determined</button>
+    <button type="button" data-vote="ind">Indeterminate</button>
+    <button type="button" data-vote="inc">Incompatible</button>
+  </div>
+  <div class="votes" role="group" aria-label="Your vote for k = -2">
+    <span>For \(k=-2\) the system is:</span>
+    <button type="button" data-vote="det">Determined</button>
+    <button type="button" data-vote="ind">Indeterminate</button>
+    <button type="button" data-vote="inc">Incompatible</button>
+  </div>
+  <div class="lab">
+    <div>
+      <p style="margin:.2rem 0"><b>Row-reduced augmented matrix</b></p>
+      <div id="mxR"></div>
+      <div class="readout" id="roR" aria-live="polite"></div>
+    </div>
+    <div class="controls">
+      <label for="k">Parameter \(k\): <span id="kv"></span></label>
+      <input id="k" type="range" min="-4" max="3" step="0.5" value="0">
+      <p class="note">Check your votes only after the pair discussion.</p>
+    </div>
+  </div>
+  <details>
+    <summary>Show the formal answer</summary>
+    <p>\(\det A=(k-1)^2(k+2)\).</p>
+    <p>If \(k\neq 1\) and \(k\neq -2\): \(\operatorname{rank}A=\operatorname{rank}(A|b)=3\), determined, with \(x=y=z=\dfrac{1}{k+2}\).</p>
+    <p>If \(k=1\): \(\operatorname{rank}A=\operatorname{rank}(A|b)=1\), indeterminate with two free parameters.</p>
+    <p>If \(k=-2\): \(\operatorname{rank}A=2\neq\operatorname{rank}(A|b)=3\), incompatible. Adding the three equations gives \(0=3\).</p>
+  </details>
+  <p class="note">In class: individual vote with Mentimeter or Socrative, discussion in pairs, then formalisation on the board (Bergmann &amp; Sams, 2012; Crouch &amp; Mazur, 2001).</p>
+</section>
+<section class="act" id="eigen">
+  <p class="method">Cooperative learning: jigsaw</p>
+  <h2>6.2 What does an eigenvector look like?</h2>
+  <p><button type="button" class="printbtn" data-ws="ws-eigen">Print worksheet</button></p>
+  <div class="prose">
+    <p>All groups work with \(A=\begin{pmatrix}2&1\\0&3\end{pmatrix}\). Each member becomes an expert in one perspective for 15 minutes, then teaches it to the rest of the group.</p>
+  </div>
+  <div class="experts">
+    <div class="expert"><h3>Geometric expert</h3><p>Rotate the vector \(v\) below and compare it with \(Av\). Find the directions that \(A\) does not turn.</p></div>
+    <div class="expert"><h3>Algebraic expert</h3><p>Solve \(\det(A-\lambda I)=0\), then \((A-\lambda I)v=0\) for each \(\lambda\).</p></div>
+    <div class="expert"><h3>Dynamic expert</h3><p>Iterate \(x_{n+1}=Ax_n\) from a starting vector and watch which direction the iterates approach.</p></div>
+    <div class="expert"><h3>Diagonalisation expert</h3><p>Build \(P\) from the eigenvectors and \(D\) from the eigenvalues, and check that \(AP=PD\).</p></div>
+  </div>
+  <div class="lab">
+    <canvas id="cvE" aria-label="Vector v, its image Av, and iterates of A" role="img"></canvas>
+    <div class="controls">
+      <label for="th">Direction of \(v\) (degrees): <span id="thv"></span></label>
+      <input id="th" type="range" min="0" max="180" step="1" value="20">
+      <label for="x0">Starting vector for the iterates, \(x_0=(1,\,s)\), \(s\): <span id="x0v"></span></label>
+      <input id="x0" type="range" min="-1" max="1" step="0.05" value="-0.6">
+      <div class="readout" id="roE" aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="sentence">Together, complete: “An eigenvector of \(A\) is a vector that …; the eigenvalue tells us …”</p>
+  <details>
+    <summary>Closing challenge, and solutions</summary>
+    <p>One member of each group, chosen at random, solves at the board: find the eigenvalues and eigenvectors of \(B=\begin{pmatrix}4&1\\2&3\end{pmatrix}\).</p>
+    <p>For \(A\): \(\lambda_1=2\) with \(v_1=(1,0)\), \(\lambda_2=3\) with \(v_2=(1,1)\); \(P=\begin{pmatrix}1&1\\0&1\end{pmatrix}\), \(D=\begin{pmatrix}2&0\\0&3\end{pmatrix}\), \(AP=PD=\begin{pmatrix}2&3\\0&3\end{pmatrix}\). The iterates approach the direction of \(v_2\), the eigenvector of the largest eigenvalue.</p>
+    <p>For \(B\): \(\lambda^2-7\lambda+10=0\), so \(\lambda=2\) with \(v=(1,-2)\) and \(\lambda=5\) with \(v=(1,1)\).</p>
+  </details>
+  <p class="note">In class: 15 minutes of expert work, 20 minutes of teaching within groups of four, 10 minutes for the shared sentence and 5 for the random check at the board (Aronson &amp; Patnoe, 1997).</p>
+</section>
+</div>
+</section>
+<section class="course" id="maths2">
+<p class="courselabel">Course</p>
+<h2 class="coursetitle">Mathematics II</h2>
+<ul class="toc"><li><a href="#m2-eigen">Eigenvalues</a></li><li><a href="#m2-diag">Diagonalisation</a></li><li><a href="#m2-quad">Quadratic forms</a></li><li><a href="#m2-optim">Constrained optimisation</a></li><li><a href="#m2-improper">Improper integrals</a></li><li><a href="#m2-double">Double integrals</a></li></ul>
+<div class="block" id="m2-eigen">
+<p class="blocklabel">Block 1</p>
+<h2 class="blocktitle">Eigenvalues and eigenvectors</h2>
+<article class="cact" id="m2-1-1">
+  <p class="method">Modelling with linear algebra</p>
+  <h3>1.1 Google PageRank in a mini-internet</h3>
+  <p class="meta">50 min · teams of 3–4 · Python in Google Colab (NumPy), paper and markers</p>
+  <ol class="tasks"><li>Draw a network of five websites with links between them and build the column-stochastic link matrix \(A\).</li><li>Apply power iteration by hand for three steps, starting from a uniform vector, and watch the vector stabilise.</li><li>In Colab, compute the eigenvector for \(\lambda=1\) with numpy.linalg.eig and compare it with the iteration.</li><li>Rank the sites and discuss what happens if a site has no outgoing links.</li></ol>
+  <p class="dl"><b>Deliverable.</b> hand-drawn network, matrix, final ranking and one paragraph interpreting the eigenvector.</p>
+  <p class="dl"><b>Assessment.</b> correct matrix (30%), correct eigenvector and ranking (40%), interpretation (30%).</p>
+</article>
+<article class="cact" id="m2-1-2">
+  <p class="method">Data-driven learning</p>
+  <h3>1.2 Leontief economy: which sector drives growth?</h3>
+  <p class="meta">45 min · pairs · Excel or Python, input–output table from INE or Eurostat</p>
+  <ol class="tasks"><li>Take a simplified three-sector input–output matrix \(A\) (agriculture, industry, services).</li><li>Compute the eigenvalues and the dominant eigenvector.</li><li>Interpret the dominant eigenvalue as a productivity condition: in the Leontief model the economy is productive when it is below 1.</li><li>Change one coefficient and observe how the eigenvalue moves.</li></ol>
+  <p class="dl"><b>Deliverable.</b> spreadsheet or notebook plus a short memo to a “ministry of economy”.</p>
+  <p class="dl"><b>Assessment.</b> correct computation (50%), economic interpretation (50%).</p>
+</article>
+<article class="cact" id="m2-1-3">
+  <p class="method">Guided discovery</p>
+  <h3>1.3 Eigenvector detective: linear transformations in GeoGebra</h3>
+  <p class="meta">35 min · pairs · GeoGebra (2D vector and matrix tool)</p>
+  <ol class="tasks"><li>Enter a \(2\times2\) matrix \(A\) and drag a vector \(v\) around a circle, watching \(Av\).</li><li>Find the directions where \(v\) and \(Av\) are parallel and record them as conjectures.</li><li>Verify algebraically by solving \(\det(A-\lambda I)=0\).</li><li>Try matrices with no real eigenvectors (rotations) and with repeated eigenvalues, and explain what you see.</li></ol>
+  <p class="dl"><b>Deliverable.</b> GeoGebra file with annotated conjectures and the algebraic check.</p>
+  <p class="dl"><b>Assessment.</b> agreement between geometric and algebraic results; exit ticket: “What does \(\lambda=-2\) mean geometrically?”</p>
+  <details><summary>Show the solution</summary><p>\(\lambda=-2\): the vector keeps its line but reverses its direction and doubles its length.</p></details>
+</article>
+<article class="cact" id="m2-1-4">
+  <p class="method">Simulation and strategy</p>
+  <h3>1.4 Population and market-share dynamics</h3>
+  <p class="meta">45 min · teams of 3 · Excel or Python, or the explorer below</p>
+  <ol class="tasks"><li>Model the monthly switching of customers between three telecom operators with a transition matrix.</li><li>Simulate 24 months starting from the current market shares.</li><li>Find the long-run shares as the eigenvector associated with \(\lambda=1\).</li><li>Test how a loyalty promotion that changes one transition probability alters the long-run shares.</li></ol>
+  <p class="dl"><b>Deliverable.</b> simulation plus a chart of shares over time.</p>
+  <p class="dl"><b>Assessment.</b> correct model (40%), correct long-run vector (30%), strategic conclusion (30%).</p>
+  <div class="lab"><canvas id="cvMk" role="img" aria-label="Market shares of three operators over 24 months"></canvas><div class="controls"><p class="note" style="margin:.2rem 0">Operator B keeps 80% of its customers each month and loses 10% to each rival; C keeps 80%, loses 5% to A and 15% to B. Start: A 40%, B 35%, C 25%.</p><label for="loy">Loyalty of operator A’s customers: <span id="loyv"></span></label><input id="loy" type="range" min="0.6" max="0.98" step="0.01" value="0.85"><div class="readout" id="roMk" aria-live="polite"></div></div></div>
+</article>
+</div>
+<div class="block" id="m2-diag">
+<p class="blocklabel">Block 2</p>
+<h2 class="blocktitle">Diagonalisation</h2>
+<article class="cact" id="m2-2-1">
+  <p class="method">From recurrence to formula</p>
+  <h3>2.1 Fibonacci explosion: a closed formula by diagonalisation</h3>
+  <p class="meta">45 min · pairs · Python or WolframAlpha for checks, paper</p>
+  <ol class="tasks"><li>Write the Fibonacci recurrence as a matrix power: \((F_{n+1},F_n)^T=A^n(1,0)^T\).</li><li>Diagonalise \(A=PDP^{-1}\) by hand.</li><li>Derive the closed formula for \(F_n\) and test it for \(n=10\) and \(n=30\).</li><li>Compare the cost of computing \(A^n\) directly and through diagonalisation.</li></ol>
+  <p class="dl"><b>Deliverable.</b> worked derivation and a table of test values.</p>
+  <p class="dl"><b>Assessment.</b> correct diagonalisation (50%), correct closed formula (30%), comment on efficiency (20%).</p>
+  <details><summary>Show the solution</summary><p>\(A=\begin{pmatrix}1&1\\1&0\end{pmatrix}\), eigenvalues \(\varphi=\frac{1+\sqrt5}{2}\) and \(\psi=\frac{1-\sqrt5}{2}\), so \(F_n=\dfrac{\varphi^n-\psi^n}{\sqrt5}\). Checks: \(F_{10}=55\), \(F_{30}=832040\).</p></details>
+</article>
+<article class="cact" id="m2-2-2">
+  <p class="method">Dynamic modelling</p>
+  <h3>2.2 Cobweb market: stability through eigenvalues</h3>
+  <p class="meta">40 min · teams of 3 · Desmos or Python, worksheet</p>
+  <ol class="tasks"><li>Model price dynamics with a system \(p_{t+1}=Mp_t\) for two related goods.</li><li>Diagonalise \(M\) and write \(p_t\) as a combination of eigen-directions.</li><li>Decide whether prices converge, oscillate or diverge from the size and sign of the eigenvalues.</li><li>Simulate and compare the prediction with the plot.</li></ol>
+  <p class="dl"><b>Deliverable.</b> diagonalisation, stability verdict and a plot.</p>
+  <p class="dl"><b>Assessment.</b> correct decomposition and stability condition (60%), quality of the simulation (40%).</p>
+</article>
+<article class="cact" id="m2-2-3">
+  <p class="method">Cooperative competition</p>
+  <h3>2.3 Matrix powers: race between methods</h3>
+  <p class="meta">30 min · teams of 3 · Excel or Python, timer</p>
+  <ol class="tasks"><li>Each team receives a diagonalisable \(3\times3\) matrix and must compute \(A^{10}\).</li><li>Half of the teams multiply directly; the other half diagonalise first.</li><li>Compare time and error rates, then swap methods with a new matrix.</li><li>Discuss when a matrix is not diagonalisable and why the method fails.</li></ol>
+  <p class="dl"><b>Deliverable.</b> the result of \(A^{10}\) and a two-line comparison of methods.</p>
+  <p class="dl"><b>Assessment.</b> correct result and reflection on the choice of method.</p>
+</article>
+<article class="cact" id="m2-2-4">
+  <p class="method">Critical use of AI</p>
+  <h3>2.4 Debug the AI: diagonalisation edition</h3>
+  <p class="meta">40 min · pairs · AI-generated solutions, printed or on screen</p>
+  <ol class="tasks"><li>Four AI solutions contain planted errors: wrong characteristic polynomial, eigenvectors that are not independent, columns of \(P\) in the wrong order, a defective matrix declared diagonalisable.</li><li>Mark each step correct or wrong.</li><li>Rewrite the faulty steps and justify each fix with a theorem (algebraic versus geometric multiplicity).</li><li>Short whole-class debrief on the most common error.</li></ol>
+  <p class="dl"><b>Deliverable.</b> annotated review.</p>
+  <p class="dl"><b>Assessment.</b> errors found and quality of the justifications.</p>
+</article>
+</div>
+<div class="block" id="m2-quad">
+<p class="blocklabel">Block 3</p>
+<h2 class="blocktitle">Quadratic forms</h2>
+<article class="cact" id="m2-3-1">
+  <p class="method">Predict, observe, explain</p>
+  <h3>3.1 Classify the landscape</h3>
+  <p class="meta">40 min · pairs · GeoGebra 3D or Desmos 3D, worksheet, or the explorer below</p>
+  <ol class="tasks"><li>Six quadratic forms in two variables, such as \(x^2+y^2\), \(x^2-y^2\), \(-x^2-2y^2\) and \(x^2+2xy+y^2\).</li><li>Predict the shape (bowl, saddle, dome, valley) before plotting.</li><li>Plot each surface and write the associated symmetric matrix.</li><li>Classify each form with eigenvalues or leading minors and match it with the plot.</li></ol>
+  <p class="dl"><b>Deliverable.</b> table of forms, predictions, matrices and classifications.</p>
+  <p class="dl"><b>Assessment.</b> correct classification (60%), accuracy of predictions (20%), justification (20%).</p>
+  <div class="lab"><canvas id="cvQF" role="img" aria-label="Level curves of a quadratic form, positive values in blue and negative in pink"></canvas><div class="controls"><p class="note" style="margin:.2rem 0">\(Q(x,y)=ax^2+2bxy+cy^2\)</p><label for="qa">\(a\): <span id="qav"></span></label><input id="qa" type="range" min="-2" max="2" step="0.5" value="1"><label for="qb">\(b\): <span id="qbv"></span></label><input id="qb" type="range" min="-2" max="2" step="0.5" value="0"><label for="qc">\(c\): <span id="qcv"></span></label><input id="qc" type="range" min="-2" max="2" step="0.5" value="1"><div class="readout" id="roQF" aria-live="polite"></div></div></div>
+  <details><summary>Show the solution</summary><p>\(x^2+y^2\): positive definite (bowl). \(x^2-y^2\): indefinite (saddle). \(-x^2-2y^2\): negative definite (dome). \(x^2+2xy+y^2=(x+y)^2\): positive semidefinite, with eigenvalues 2 and 0 (valley along \(y=-x\)).</p></details>
+</article>
+<article class="cact" id="m2-3-2">
+  <p class="method">Real financial data</p>
+  <h3>3.2 Portfolio risk: variance is a quadratic form</h3>
+  <p class="meta">50 min · teams of 3 · Excel or Python, stock returns from Yahoo Finance or Investing.com</p>
+  <ol class="tasks"><li>Download monthly returns for three stocks and compute the covariance matrix \(\Sigma\).</li><li>Write portfolio variance as \(w^T\Sigma w\) for a vector of weights \(w\).</li><li>Verify that \(\Sigma\) is positive semidefinite using its eigenvalues.</li><li>Explore weights that minimise variance and explain why diversification lowers risk.</li></ol>
+  <p class="dl"><b>Deliverable.</b> notebook or spreadsheet and a short note to an investor.</p>
+  <p class="dl"><b>Assessment.</b> correct matrix (30%), definiteness check (30%), interpretation (40%).</p>
+</article>
+<article class="cact" id="m2-3-3">
+  <p class="method">Cooperative classification</p>
+  <h3>3.3 Second-order conditions card sort</h3>
+  <p class="meta">35 min · groups of 4 · printed cards or a Miro board</p>
+  <ol class="tasks"><li>Cards show Hessian matrices, definiteness labels, eigenvalue sign patterns and the nature of the critical point (minimum, maximum, saddle).</li><li>Assemble complete “families” of four cards.</li><li>Justify each family aloud before it is validated.</li><li>Level 2: given a function \(f(x,y)\), build the family from scratch.</li></ol>
+  <p class="dl"><b>Deliverable.</b> photo of the completed board.</p>
+  <p class="dl"><b>Assessment.</b> formative; track which links, such as indefinite → saddle, cause mistakes.</p>
+</article>
+<article class="cact" id="m2-3-4">
+  <p class="method">Economic interpretation</p>
+  <h3>3.4 Quadratic utility and the shape of indifference curves</h3>
+  <p class="meta">45 min · pairs · Desmos or GeoGebra</p>
+  <ol class="tasks"><li>Take \(U(x,y)=ax^2+bxy+cy^2+dx+ey\).</li><li>Plot its level curves for several parameter choices with sliders.</li><li>Find which parameter ranges give a concave utility (negative definite quadratic part) and which break the convexity of preferences.</li><li>Explain which cases make economic sense.</li></ol>
+  <p class="dl"><b>Deliverable.</b> parameter map with annotated plots.</p>
+  <p class="dl"><b>Assessment.</b> correct definiteness conditions (50%), economic reading (50%).</p>
+  <details><summary>Show the solution</summary><p>The quadratic part has matrix \(\begin{pmatrix}a&b/2\\b/2&c\end{pmatrix}\); it is negative definite when \(a<0\) and \(4ac-b^2>0\).</p></details>
+</article>
+</div>
+<div class="block" id="m2-optim">
+<p class="blocklabel">Block 4</p>
+<h2 class="blocktitle">Constrained optimisation</h2>
+<section class="act" id="lagrange">
+  <p class="method">Visualisation of a formal result</p>
+  <h2>4.1 Why is the optimum where the curves touch?</h2>
+  <div class="prose">
+    <p>A consumer maximises utility \(U(x,y)=xy\) subject to the budget constraint \(p_x x + p_y y = I\). The Lagrange conditions say that at the optimum \(\nabla U = \lambda \nabla g\). Move the point along the budget line and watch the two gradients.</p>
+  </div>
+  <div class="lab">
+    <canvas id="cvL" aria-label="Indifference curve, budget line and gradient vectors" role="img"></canvas>
+    <div class="controls">
+      <label for="t">Position on the budget line</label>
+      <input id="t" type="range" min="0.05" max="0.95" step="0.005" value="0.25">
+      <label for="px">Price of x, \(p_x\): <span id="pxv"></span></label>
+      <input id="px" type="range" min="1" max="5" step="0.5" value="2">
+      <label for="py">Price of y, \(p_y\): <span id="pyv"></span></label>
+      <input id="py" type="range" min="1" max="5" step="0.5" value="1">
+      <label for="inc">Income \(I\): <span id="incv"></span></label>
+      <input id="inc" type="range" min="20" max="100" step="5" value="60">
+      <div class="readout" id="roL" aria-live="polite"></div>
+    </div>
+  </div>
+  <ol class="tasks">
+    <li>Find the position where the angle between \(\nabla U\) and \(\nabla g\) is zero. What happens to utility if you move away from it in either direction?</li>
+    <li>Compare the marginal rate of substitution \(y/x\) with the price ratio \(p_x/p_y\) at that point.</li>
+    <li>Now solve the problem with the Lagrangian and check that your \(x^*\) and \(y^*\) match the picture. Change \(p_x\): which coordinate of the optimum moves, and why?</li>
+  </ol>
+  <details>
+    <summary>Show the formal solution</summary>
+    <p>\(\mathcal{L}=xy-\lambda(p_x x+p_y y-I)\). The conditions \(y=\lambda p_x\), \(x=\lambda p_y\) give \(y/x=p_x/p_y\), so \(p_x x=p_y y=I/2\) and</p>
+    <p>\[x^*=\frac{I}{2p_x},\qquad y^*=\frac{I}{2p_y},\qquad \lambda^*=\frac{I}{2p_xp_y}.\]</p>
+    <p>Geometrically, \(\nabla U\) is perpendicular to the indifference curve and \(\nabla g\) to the budget line: they are parallel exactly where the two curves are tangent.</p>
+  </details>
+  <p class="note">In class: the formal method is presented first; students then explore this picture in pairs before answering the questions (Arcavi, 2003).</p>
+</section>
+</div>
+<div class="block" id="m2-improper">
+<p class="blocklabel">Block 5</p>
+<h2 class="blocktitle">Improper integrals and convergence</h2>
+<article class="cact" id="m2-5-1">
+  <p class="method">From paradox to concept</p>
+  <h3>5.1 Infinite revenue? The perpetuity paradox</h3>
+  <p class="meta">40 min · pairs · Desmos or GeoGebra, worksheet, or the explorer below</p>
+  <ol class="tasks"><li>A firm earns a constant revenue stream \(R(t)=c\) for all \(t\ge0\). Compute \(\int_0^\infty R(t)\,dt\) and see that it diverges.</li><li>Add discounting: compute \(\int_0^\infty ce^{-rt}\,dt=c/r\).</li><li>Test \(R(t)=c/(1+t)^2\) and \(R(t)=c/(1+t)\) and decide which converge.</li><li>Plot the partial integrals \(\int_0^T\) for growing \(T\) and describe convergence and divergence.</li></ol>
+  <p class="dl"><b>Deliverable.</b> worksheet with calculations and a plot of the partial integrals.</p>
+  <p class="dl"><b>Assessment.</b> correct convergence verdicts (60%), economic explanation of why discounting helps (40%).</p>
+  <div class="lab"><canvas id="cvImp" role="img" aria-label="Partial integral from 0 to T as a function of T"></canvas><div class="controls"><label for="impf">Revenue stream (c = 1)</label><select id="impf"><option value="0">R(t) = 1</option><option value="1">R(t) = e^(−0.05t)</option><option value="2">R(t) = 1/(1 + t)²</option><option value="3">R(t) = 1/(1 + t)</option></select><label for="impT">Horizon \(T\): <span id="impTv"></span></label><input id="impT" type="range" min="1" max="200" step="1" value="50"><div class="readout" id="roImp" aria-live="polite"></div></div></div>
+  <details><summary>Show the solution</summary><p>\(\int_0^\infty 1\,dt\) diverges; \(\int_0^\infty e^{-0.05t}dt=20\); \(\int_0^\infty \frac{dt}{(1+t)^2}=1\); \(\int_0^\infty \frac{dt}{1+t}\) diverges, since \(\ln(1+T)\to\infty\), even though the integrand tends to 0.</p></details>
+</article>
+<article class="cact" id="m2-5-2">
+  <p class="method">Gamification</p>
+  <h3>5.2 Convergence criteria tournament</h3>
+  <p class="meta">40 min · teams of 3 · Wooclap or Kahoot, printed integral cards</p>
+  <ol class="tasks"><li>Each round shows an integral such as \(\int_1^\infty \frac{dx}{x^2+x}\) or \(\int_0^1 \frac{dx}{\sqrt{x}}\).</li><li>Choose a criterion (direct comparison, limit comparison or \(p\)-test) and a comparison function.</li><li>Submit “converges” or “diverges” together with the criterion used.</li><li>Points for the correct verdict and criterion; the fastest correct team earns a bonus.</li></ol>
+  <p class="dl"><b>Deliverable.</b> score sheet with a justification per round.</p>
+  <p class="dl"><b>Assessment.</b> points in the tournament plus a short post-game quiz of three integrals.</p>
+  <details><summary>Show the solution</summary><p>\(\int_1^\infty \frac{dx}{x^2+x}\) converges (compare with \(1/x^2\)); its value is \(\ln 2\). \(\int_0^1 \frac{dx}{\sqrt{x}}\) converges (\(p=1/2<1\)), with value 2.</p></details>
+</article>
+<article class="cact" id="m2-5-3">
+  <p class="method">Application to statistics</p>
+  <h3>5.3 Probability densities: is this a legitimate distribution?</h3>
+  <p class="meta">45 min · pairs · Desmos or Python (SciPy); exponential, Pareto and Cauchy densities</p>
+  <ol class="tasks"><li>Given a candidate density \(f(x)\), check whether \(\int f(x)\,dx=1\) on its support.</li><li>Find the normalising constant of a Pareto-type income density and of an exponential one.</li><li>Compute the mean as an improper integral and discover when it diverges (Pareto with a small shape parameter, Cauchy).</li><li>Discuss what an infinite mean means for income or insurance models.</li></ol>
+  <p class="dl"><b>Deliverable.</b> worksheet with normalisation, means and a one-paragraph conclusion.</p>
+  <p class="dl"><b>Assessment.</b> correct integrals (50%), identification of divergent cases (30%), interpretation (20%).</p>
+  <details><summary>Show the solution</summary><p>Pareto: \(f(x)=\dfrac{\alpha x_m^\alpha}{x^{\alpha+1}}\) for \(x\ge x_m\). Its mean \(\dfrac{\alpha x_m}{\alpha-1}\) exists only if \(\alpha>1\). The Cauchy distribution has no mean: \(\int |x|f(x)\,dx\) diverges.</p></details>
+</article>
+<article class="cact" id="m2-5-4">
+  <p class="method">Critical use of AI</p>
+  <h3>5.4 Debug the AI: improper integrals</h3>
+  <p class="meta">35 min · pairs · AI-generated solutions</p>
+  <ol class="tasks"><li>Five AI solutions contain traps: \(\int_{-1}^1 \frac{dx}{x^2}\) computed as if the integrand were continuous, a principal value used without saying so, a comparison with a function that does not dominate, \(\int_1^\infty x^{-p}dx\) confused with \(\int_0^1 x^{-p}dx\).</li><li>Locate the invalid step in each.</li><li>Rewrite a correct argument with the right splitting of the integral and the right criterion.</li><li>The class lists the three most dangerous traps.</li></ol>
+  <p class="dl"><b>Deliverable.</b> annotated review and corrected arguments.</p>
+  <p class="dl"><b>Assessment.</b> number of traps found and quality of the corrections.</p>
+</article>
+</div>
+<div class="block" id="m2-double">
+<p class="blocklabel">Block 6</p>
+<h2 class="blocktitle">Double integrals and Fubini’s theorem</h2>
+<article class="cact" id="m2-6-1">
+  <p class="method">Spatial modelling</p>
+  <h3>6.1 Total demand over a city map</h3>
+  <p class="meta">50 min · teams of 3 · GeoGebra 3D or Desmos 3D, a map of a city region</p>
+  <ol class="tasks"><li>Model the density of customers of a shop chain as a function \(f(x,y)\) over a rectangular or triangular region of a city.</li><li>Write the total number of customers as a double integral and sketch the region.</li><li>Compute it with Fubini in both orders and check that they agree.</li><li>Decide where to open a new store by comparing sub-regions.</li></ol>
+  <p class="dl"><b>Deliverable.</b> region sketch, two iterated integrals and a location recommendation.</p>
+  <p class="dl"><b>Assessment.</b> correct limits (40%), correct value (30%), recommendation (30%).</p>
+</article>
+<article class="cact" id="m2-6-2">
+  <p class="method">Problem solving</p>
+  <h3>6.2 Change the order: region puzzle</h3>
+  <p class="meta">35 min · pairs · whiteboard or Jamboard, GeoGebra for checks</p>
+  <ol class="tasks"><li>Work with non-rectangular regions bounded by curves such as \(y=x^2\) and \(y=x\).</li><li>Write the integral in the given order, then swap the order of integration.</li><li>Some integrals, like \(\int_0^1\int_x^1 e^{y^2}\,dy\,dx\), can only be computed after the swap.</li><li>Verify the final value in GeoGebra.</li></ol>
+  <p class="dl"><b>Deliverable.</b> sketches, both integral set-ups and the computed value.</p>
+  <p class="dl"><b>Assessment.</b> correct sketch and limits (60%), identification of the useful order (40%).</p>
+  <details><summary>Show the solution</summary><p>\(\int_0^1\int_x^1 e^{y^2}\,dy\,dx=\int_0^1\int_0^y e^{y^2}\,dx\,dy=\int_0^1 ye^{y^2}\,dy=\dfrac{e-1}{2}\approx0.859\).</p></details>
+</article>
+<article class="cact" id="m2-6-3">
+  <p class="method">Computational thinking</p>
+  <h3>6.3 Monte Carlo versus Fubini</h3>
+  <p class="meta">45 min · pairs · Python in Colab or Excel, or the explorer below</p>
+  <ol class="tasks"><li>Choose a function \(f(x,y)\) on the unit square.</li><li>Estimate \(\iint f\) with Monte Carlo: average \(f\) over \(N\) random points, for \(N=100\), 1,000 and 100,000.</li><li>Compute the exact value with Fubini.</li><li>Plot the error against \(N\) and comment on the convergence speed and its practical use in high dimension.</li></ol>
+  <p class="dl"><b>Deliverable.</b> notebook with the comparison and an error plot.</p>
+  <p class="dl"><b>Assessment.</b> correct code and exact value (60%), interpretation of the error (40%).</p>
+  <div class="lab"><canvas id="cvMC" role="img" aria-label="Random points in the unit square coloured by the value of f"></canvas><div class="controls"><p class="note" style="margin:.2rem 0">\(f(x,y)=x^2+y^2\) on \([0,1]^2\)</p><label for="mcN">Number of points \(N\)</label><select id="mcN"><option value="100">100</option><option value="1000">1,000</option><option value="10000">10,000</option><option value="100000">100,000</option></select><p><button type="button" id="mcGo">New random sample</button></p><div class="readout" id="roMC" aria-live="polite"></div></div></div>
+</article>
+<article class="cact" id="m2-6-4">
+  <p class="method">Application to labour economics</p>
+  <h3>6.4 Joint distributions and expected value</h3>
+  <p class="meta">50 min · teams of 3 · Python or GeoGebra, a joint density for income and years of education</p>
+  <ol class="tasks"><li>Start from a joint density \(f(x,y)\) on a region and verify that \(\iint f=1\).</li><li>Compute a marginal density by integrating out one variable.</li><li>Compute the expected value \(E[XY]\) with a double integral.</li><li>Test whether the variables are independent by checking whether \(f\) factorises, and discuss what this means for the labour market.</li></ol>
+  <p class="dl"><b>Deliverable.</b> one-page report with marginals, expectation and independence verdict.</p>
+  <p class="dl"><b>Assessment.</b> correct integrals (50%), independence test (25%), interpretation (25%).</p>
+</article>
+</div>
+</section>
+<div class="block" id="across">
+<p class="blocklabel">Across the course</p>
+<h2 class="blocktitle">Personalised practice</h2>
+<section class="act" id="practice">
+  <p class="method">AI-supported personalised practice</p>
+  <h2>Practice built around your own mistakes</h2>
+  <div class="prose">
+    <p>After each assessment, the difficulty you showed becomes the starting point for new exercises. Describe it below; the page builds a request you can paste into an AI assistant to get a short, graded set of exercises with worked solutions. Always check the solutions against your notes.</p>
+  </div>
+  <div class="lab">
+    <div class="controls">
+      <label for="topic">Topic</label>
+      <select id="topic">
+        <option>Domain, range and inverse functions</option>
+        <option>Limits, asymptotes and L’Hôpital</option>
+        <option>Derivatives and elasticity</option>
+        <option>Taylor polynomials</option>
+        <option>Lagrange multipliers</option>
+        <option>Optimisation of one-variable functions</option>
+        <option>Systems of linear equations with a parameter</option>
+        <option>Eigenvalues and eigenvectors</option>
+                <option>Integrals and areas</option>
+        <option>Diagonalisation</option>
+        <option>Quadratic forms</option>
+        <option>Improper integrals</option>
+        <option>Double integrals</option>
+      </select>
+      <label for="err">What went wrong?</label>
+      <input id="err" type="text" value="I find the critical point but forget to check whether it is a maximum or a minimum">
+      <label for="lvl">Level</label>
+      <select id="lvl"><option>Start from basics</option><option selected>Exam level</option><option>Challenge</option></select>
+    </div>
+    <div class="controls">
+      <label for="prompt">Your request</label>
+      <textarea id="prompt" readonly></textarea>
+      <button type="button" id="copy">Copy request</button>
+      <span id="copied" class="note" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+</div>
+<div class="worksheet" id="ws-can">
+  <h2>The can problem</h2>
+  <p>A company produces cylindrical cans of 330 ml and wants to use as little aluminium as possible.</p>
+  <ol>
+    <li>Write the height h as a function of the radius r using the volume.</li>
+    <li>Write the total surface area A as a function of r alone.</li>
+    <li>Estimate the best radius with a table of values or a graph.</li>
+    <li>Prove your estimate with the derivative and check that it is a minimum.</li>
+    <li>Real cans are taller than the optimum. List two reasons the model leaves out.</li>
+  </ol>
+  <div class="space"></div>
+</div>
+<div class="worksheet" id="ws-eigen">
+  <h2>Eigenvectors jigsaw: expert cards</h2>
+  <p>A = [[2, 1], [0, 3]]. 15 minutes of expert work, then teach your part to your group.</p>
+  <div class="card"><h3>Geometric expert</h3><p>Draw how A transforms the unit square and several vectors v. Find the directions that A does not turn, and by how much A stretches them.</p></div>
+  <div class="card"><h3>Algebraic expert</h3><p>Solve det(A − λI) = 0. For each eigenvalue λ, solve (A − λI)v = 0 and write the eigenvector.</p></div>
+  <div class="card"><h3>Dynamic expert</h3><p>Start from x₀ = (1, 1) and from another vector of your choice. Compute x₁ = Ax₀, x₂ = Ax₁, x₃ = Ax₂. Which direction do the vectors approach?</p></div>
+  <div class="card"><h3>Diagonalisation expert</h3><p>Build P with the eigenvectors as columns and D with the eigenvalues. Compute AP and PD and check that they are equal.</p></div>
+  <p><b>Group sentence:</b> “An eigenvector of A is a vector that …; the eigenvalue tells us …”</p>
+</div>
+</main>
+<footer>
+  <p>References: Arcavi, A. (2003), Educational Studies in Mathematics, 52(3); Aronson, E. &amp; Patnoe, S. (1997), The jigsaw classroom; Bergmann, J. &amp; Sams, A. (2012), Flip your classroom; Crouch, C. H. &amp; Mazur, E. (2001), American Journal of Physics, 69(9); Hmelo-Silver, C. E. (2004), Educational Psychology Review, 16(3).</p>
+  <p>Federico Brazzi Staccoli Castracane, Universidad Carlos III de Madrid.</p>
+</footer>
+<script>
+(function(){
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function setup(c){
+  const r=c.getBoundingClientRect(), d=window.devicePixelRatio||1;
+  c.width=Math.max(1,Math.round(r.width*d)); c.height=Math.max(1,Math.round(r.height*d));
+  const x=c.getContext('2d'); x.setTransform(d,0,0,d,0,0); return {x,w:r.width,h:r.height};
+}
+function arrow(x,x0,y0,x1,y1,col,lw){
+  x.strokeStyle=col; x.fillStyle=col; x.lineWidth=lw||2.5;
+  x.beginPath(); x.moveTo(x0,y0); x.lineTo(x1,y1); x.stroke();
+  const a=Math.atan2(y1-y0,x1-x0), s=9;
+  x.beginPath(); x.moveTo(x1,y1);
+  x.lineTo(x1-s*Math.cos(a-0.4),y1-s*Math.sin(a-0.4));
+  x.lineTo(x1-s*Math.cos(a+0.4),y1-s*Math.sin(a+0.4)); x.closePath(); x.fill();
+}
+const fmt=(v,d=2)=>Number(v).toFixed(d);
+const $=id=>document.getElementById(id);
+
+/* Activity 1: Lagrange */
+function drawL(){
+  const t=+$('t').value, px=+$('px').value, py=+$('py').value, I=+$('inc').value;
+  $('pxv').textContent=px; $('pyv').textContent=py; $('incv').textContent=I;
+  const {x,w,h}=setup($('cvL')); const m=34;
+  const R=Math.max(I/px,I/py)*1.1;
+  const X=v=>m+(v/R)*(w-2*m), Y=v=>h-m-(v/R)*(h-2*m);
+  const ink=css('--ink'), cur=css('--curve'), mk=css('--mark'), mu=css('--muted'), ln=css('--line');
+  x.clearRect(0,0,w,h);
+  x.strokeStyle=ln; x.lineWidth=1; x.beginPath(); x.moveTo(m,m/2); x.lineTo(m,h-m); x.lineTo(w-m/2,h-m); x.stroke();
+  x.fillStyle=mu; x.font='13px "Atkinson Hyperlegible", sans-serif'; x.fillText('x',w-m/2-8,h-m+18); x.fillText('y',m-18,m/2+8);
+  const xp=t*I/px, yp=(1-t)*I/py, k=xp*yp;
+  x.strokeStyle=cur; x.lineWidth=2.5; x.beginPath(); x.moveTo(X(0),Y(I/py)); x.lineTo(X(I/px),Y(0)); x.stroke();
+  x.strokeStyle=ink; x.lineWidth=2; x.beginPath(); let first=true;
+  for(let i=1;i<=300;i++){const xv=R*i/300, yv=k/xv; if(yv>R) continue; if(first){x.moveTo(X(xv),Y(yv));first=false}else x.lineTo(X(xv),Y(yv));}
+  x.stroke();
+  const gU=[yp,xp], gG=[px,py], L=Math.min(w,h)*0.22;
+  const nU=Math.hypot(...gU), nG=Math.hypot(...gG);
+  arrow(x,X(xp),Y(yp),X(xp)+L*gU[0]/nU,Y(yp)-L*gU[1]/nU,ink,2.5);
+  arrow(x,X(xp),Y(yp),X(xp)+L*gG[0]/nG,Y(yp)-L*gG[1]/nG,mk,2.5);
+  x.fillStyle=ink; x.beginPath(); x.arc(X(xp),Y(yp),5,0,7); x.fill();
+  x.fillStyle=ink; x.fillText('∇U',X(xp)+L*gU[0]/nU-6,Y(yp)-L*gU[1]/nU-10);
+  x.fillStyle=mk; x.fillText('∇g',X(xp)+L*gG[0]/nG+6,Y(yp)-L*gG[1]/nG+14);
+  const ang=Math.abs(Math.atan2(gU[1],gU[0])-Math.atan2(gG[1],gG[0]))*180/Math.PI;
+  const par=ang<0.6;
+  $('roL').innerHTML=`Point: <b>x = ${fmt(xp)}</b>, <b>y = ${fmt(yp)}</b><br>Utility U = ${fmt(k)}<br>MRS y/x = ${fmt(yp/xp)}, price ratio = ${fmt(px/py)}<br>Angle between gradients: <span class="${par?'good':'bad'}">${fmt(ang,1)}°${par?', tangency':''}</span>`;
+}
+['t','px','py','inc'].forEach(id=>$(id).addEventListener('input',drawL));
+
+/* Activity 2: can */
+function drawC(){
+  const r=+$('r').value, V=330, h0=V/(Math.PI*r*r), A=2*Math.PI*r*r+2*V/r;
+  $('rv').textContent=fmt(r);
+  const {x,w,h}=setup($('cvC')); const m=36, gw=w*0.64;
+  const ink=css('--ink'), cur=css('--curve'), mk=css('--mark'), mu=css('--muted'), ln=css('--line');
+  x.clearRect(0,0,w,h);
+  const r0=1.5,r1=8,A0=240,A1=520;
+  const X=v=>m+(v-r0)/(r1-r0)*(gw-m), Y=v=>h-m-(v-A0)/(A1-A0)*(h-2*m);
+  x.strokeStyle=ln; x.lineWidth=1; x.beginPath(); x.moveTo(m,m/2); x.lineTo(m,h-m); x.lineTo(gw,h-m); x.stroke();
+  x.fillStyle=mu; x.font='13px "Atkinson Hyperlegible", sans-serif';
+  x.fillText('r (cm)',gw-40,h-m+20); x.fillText('A (cm²)',m+4,m/2+4);
+  [2,4,6,8].forEach(v=>x.fillText(v,X(v)-4,h-m+16));
+  [300,400,500].forEach(v=>x.fillText(v,4,Y(v)+4));
+  x.strokeStyle=cur; x.lineWidth=2.5; x.beginPath();
+  for(let i=0;i<=200;i++){const rv=r0+(r1-r0)*i/200, av=2*Math.PI*rv*rv+660/rv; const yy=Y(Math.min(av,A1)); i?x.lineTo(X(rv),yy):x.moveTo(X(rv),yy);} x.stroke();
+  x.fillStyle=mk; x.beginPath(); x.arc(X(r),Y(Math.min(A,A1)),6,0,7); x.fill();
+  const cx=gw+(w-gw)/2, s=Math.min((w-gw-20)/(2*8),(h-2*m)/52);
+  const cw=2*r*s, ch=h0*s, top=h/2-ch/2;
+  x.strokeStyle=ink; x.lineWidth=2; x.fillStyle=css('--grid');
+  x.beginPath(); x.rect(cx-cw/2,top,cw,ch); x.fill(); x.stroke();
+  x.beginPath(); x.ellipse(cx,top,cw/2,Math.max(2,cw*0.12),0,0,7); x.stroke();
+  x.fillStyle=mu; x.fillText('h = '+fmt(h0)+' cm',cx-cw/2,Math.min(h-8,top+ch+20));
+  $('roC').innerHTML=`Height h = <b>${fmt(h0)}</b> cm<br>Area A = <b>${fmt(A,1)}</b> cm²<br>h / r = ${fmt(h0/r)}`;
+}
+$('r').addEventListener('input',drawC);
+
+/* Activity 3: Rouché–Frobenius */
+function rref(M){
+  const a=M.map(r=>r.slice()), rows=a.length, cols=a[0].length; let lead=0;
+  for(let r=0;r<rows&&lead<cols;r++){
+    let i=r; while(i<rows&&Math.abs(a[i][lead])<1e-9){i++; if(i===rows){i=r; lead++; if(lead===cols) return a;}}
+    [a[i],a[r]]=[a[r],a[i]];
+    const lv=a[r][lead]; a[r]=a[r].map(v=>v/lv);
+    for(let j=0;j<rows;j++) if(j!==r){const f=a[j][lead]; a[j]=a[j].map((v,c)=>v-f*a[r][c]);}
+    lead++;
+  }
+  return a;
+}
+const rank=M=>rref(M).filter(r=>r.some(v=>Math.abs(v)>1e-9)).length;
+function nice(v){ if(Math.abs(v)<1e-9) return '0'; const q=Math.round(v*1000)/1000; return String(q).replace('-','−'); }
+function drawR(){
+  const k=+$('k').value; $('kv').textContent=String(k).replace('-','−');
+  const A=[[k,1,1],[1,k,1],[1,1,k]], Ab=A.map(r=>r.concat([1]));
+  const rA=rank(A), rAb=rank(Ab), R=rref(Ab);
+  let t='<table class="mx" aria-label="Row-reduced augmented matrix">';
+  R.forEach(r=>{t+='<tr>'+r.map((v,c)=>`<td${c===3?' class="sep"':''}>${nice(v)}</td>`).join('')+'</tr>';});
+  $('mxR').innerHTML=t+'</table>';
+  let cls, sol='';
+  if(rA!==rAb) cls='<span class="bad">incompatible</span>';
+  else if(rA===3){cls='<span class="good">compatible and determined</span>'; sol=`<br>Solution: x = y = z = ${nice(1/(k+2))}`;}
+  else cls=`<span class="good">compatible and indeterminate</span> (${3-rA} free parameter${3-rA>1?'s':''})`;
+  $('roR').innerHTML=`rank A = <b>${rA}</b>, rank (A|b) = <b>${rAb}</b><br>The system is ${cls}.${sol}`;
+}
+$('k').addEventListener('input',drawR);
+document.querySelectorAll('.votes').forEach(g=>g.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  g.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o===b?'true':'false'));
+}));
+document.querySelectorAll('.votes button').forEach(b=>b.setAttribute('aria-pressed','false'));
+
+/* Activity 4: eigenvectors */
+function drawE(){
+  const th=+$('th').value*Math.PI/180, s0=+$('x0').value;
+  $('thv').textContent=$('th').value; $('x0v').textContent=fmt(s0);
+  const {x,w,h}=setup($('cvE'));
+  const ink=css('--ink'), cur=css('--curve'), mk=css('--mark'), mu=css('--muted'), ln=css('--line'), ok=css('--ok');
+  x.clearRect(0,0,w,h);
+  const cx=w/2, cy=h/2, S=Math.min(w,h)/7;
+  x.strokeStyle=ln; x.lineWidth=1; x.beginPath(); x.moveTo(8,cy); x.lineTo(w-8,cy); x.moveTo(cx,8); x.lineTo(cx,h-8); x.stroke();
+  x.setLineDash([4,5]); x.strokeStyle=ok;
+  [[1,0],[1,1]].forEach(d=>{const n=Math.hypot(...d); x.beginPath(); x.moveTo(cx-4*S*d[0]/n,cy+4*S*d[1]/n); x.lineTo(cx+4*S*d[0]/n,cy-4*S*d[1]/n); x.stroke();});
+  x.setLineDash([]);
+  const v=[Math.cos(th),Math.sin(th)], Av=[2*v[0]+v[1],3*v[1]];
+  arrow(x,cx,cy,cx+S*v[0],cy-S*v[1],ink,3);
+  arrow(x,cx,cy,cx+S*Av[0],cy-S*Av[1],mk,3);
+  x.font='13px "Atkinson Hyperlegible", sans-serif'; x.fillStyle=ink; x.fillText('v',cx+S*v[0]+6,cy-S*v[1]-6);
+  x.fillStyle=mk; x.fillText('Av',cx+S*Av[0]+6,cy-S*Av[1]-6);
+  let p=[1,s0]; x.fillStyle=cur;
+  for(let n=0;n<7;n++){const nn=Math.hypot(...p), q=[p[0]/nn*2.6,p[1]/nn*2.6]; x.globalAlpha=0.25+0.11*n; x.beginPath(); x.arc(cx+S*q[0],cy-S*q[1],4,0,7); x.fill(); p=[2*p[0]+p[1],3*p[1]];}
+  x.globalAlpha=1;
+  const cross=v[0]*Av[1]-v[1]*Av[0], lam=(v[0]*Av[0]+v[1]*Av[1]);
+  const par=Math.abs(cross)<0.02;
+  $('roE').innerHTML=`v = (${fmt(v[0])}, ${fmt(v[1])})<br>Av = (${fmt(Av[0])}, ${fmt(Av[1])})<br>${par?`<span class="good">Av is parallel to v: λ ≈ ${fmt(lam,2)}</span>`:'<span class="bad">A turns this vector</span>'}<br><span class="note">Blue dots: directions of x₀, Ax₀, A²x₀, … (darker = later)</span>`;
+}
+['th','x0'].forEach(id=>$(id).addEventListener('input',drawE));
+
+/* Activity 5: prompt builder */
+function buildPrompt(){
+  const t=$('topic').value, e=$('err').value.trim()||'(describe your difficulty)', l=$('lvl').value;
+  $('prompt').value=`I am a first-year university student of Mathematics for Economics (course taught in English).\nTopic: ${t}.\nMy difficulty: ${e}.\nLevel: ${l}.\nPlease write 4 exercises that target exactly this difficulty, ordered from easier to harder, at least one set in an economics context. Do not show the solutions at first. When I ask for them, give complete worked solutions with every step justified, using standard university notation, and point out where the mistake I described usually happens.`;
+}
+['topic','err','lvl'].forEach(id=>$(id).addEventListener('input',buildPrompt));
+$('copy').addEventListener('click',async()=>{
+  const ta=$('prompt');
+  try{ await navigator.clipboard.writeText(ta.value); $('copied').textContent=' Copied.'; }
+  catch(_){ ta.focus(); ta.select(); $('copied').textContent=' Selected: press Ctrl+C or ⌘C to copy.'; }
+});
+
+
+document.querySelectorAll('.printbtn').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.worksheet').forEach(w=>w.classList.toggle('active',w.id===b.dataset.ws));
+  document.body.classList.add('printing'); window.print();
+}));
+window.addEventListener('afterprint',()=>document.body.classList.remove('printing'));
+
+/* Generic plot helper for the new activities */
+function plot(id,o){
+  const {x,w,h}=setup($(id)); const m=34;
+  const X=v=>m+(v-o.x0)/(o.x1-o.x0)*(w-2*m), Y=v=>h-m-(v-o.y0)/(o.y1-o.y0)*(h-2*m);
+  const ln=css('--line'), mu=css('--muted');
+  x.clearRect(0,0,w,h); x.lineWidth=1; x.strokeStyle=ln;
+  x.beginPath(); x.moveTo(X(o.x0),Y(Math.max(o.y0,Math.min(0,o.y1)))); x.lineTo(X(o.x1),Y(Math.max(o.y0,Math.min(0,o.y1))));
+  x.moveTo(X(Math.max(o.x0,Math.min(0,o.x1))),Y(o.y0)); x.lineTo(X(Math.max(o.x0,Math.min(0,o.x1))),Y(o.y1)); x.stroke();
+  x.font='12px "Atkinson Hyperlegible", sans-serif'; x.fillStyle=mu;
+  if(o.xl) x.fillText(o.xl,w-m-30,Y(Math.max(o.y0,Math.min(0,o.y1)))+16);
+  if(o.yl) x.fillText(o.yl,X(Math.max(o.x0,Math.min(0,o.x1)))+6,m-8);
+  (o.fills||[]).forEach(f=>{x.fillStyle=f.c; x.globalAlpha=f.a||0.25; x.beginPath(); f.poly.forEach((p,i)=>i?x.lineTo(X(p[0]),Y(p[1])):x.moveTo(X(p[0]),Y(p[1]))); x.closePath(); x.fill(); x.globalAlpha=1;});
+  (o.curves||[]).forEach(c=>{x.strokeStyle=c.c; x.lineWidth=c.w||2.5; x.setLineDash(c.d||[]); x.beginPath(); let pen=false;
+    const a=c.a!==undefined?c.a:o.x0, b=c.b!==undefined?c.b:o.x1;
+    for(let i=0;i<=400;i++){const xv=a+(b-a)*i/400, yv=c.f(xv); if(!isFinite(yv)||yv<o.y0-5*(o.y1-o.y0)||yv>o.y1+5*(o.y1-o.y0)){pen=false;continue;}
+      const yy=Y(Math.max(o.y0-(o.y1-o.y0),Math.min(o.y1+(o.y1-o.y0),yv))); if(!pen){x.moveTo(X(xv),yy);pen=true}else x.lineTo(X(xv),yy);} x.stroke(); x.setLineDash([]);});
+  (o.points||[]).forEach(p=>{x.fillStyle=p.c; x.beginPath(); x.arc(X(p.x),Y(p.y),5,0,7); x.fill();});
+  (o.labels||[]).forEach(l=>{x.fillStyle=l.c; x.fillText(l.t,X(l.x),Y(l.y));});
+  return {X,Y,x};
+}
+function drawInv(){
+  const k=+$('invf').value, ink=css('--ink'), cur=css('--curve'), mk=css('--mark'), mu=css('--muted');
+  const F=[[p=>120-4*p, q=>30-q/4, 0,30, 0,120],[p=>100/(p+1), q=>100/q-1, 0,100, 0.8,100],[p=>(p-5)**2, q=>5+Math.sqrt(q), 5,15, 0,100]][k];
+  const R=k===2?110:125;
+  plot('cvInv',{x0:0,x1:R,y0:0,y1:R,xl:'x',yl:'y',curves:[{f:F[0],c:cur,a:F[2],b:F[3]},{f:F[1],c:mk,a:F[4],b:F[5]},{f:t=>t,c:mu,d:[5,5],w:1.5}]});
+  $('roInv').innerHTML=['f(p) = 120 − 4p<br>f⁻¹(q) = 30 − q/4','f(p) = 100/(p + 1)<br>f⁻¹(q) = 100/q − 1','f(p) = (p − 5)² on p ≥ 5<br>f⁻¹(q) = 5 + √q'][k]+'<br><span class="note">Blue: f · Pink: f⁻¹ · Dashed: y = x</span>';
+}
+$('invf').addEventListener('input',drawInv);
+function drawAC(){
+  const q=+$('acq').value; $('acqv').textContent=q; const AC=t=>500/t+20+0.5*t, cur=css('--curve'), mk=css('--mark'), mu=css('--muted');
+  plot('cvAC',{x0:0,x1:120,y0:0,y1:120,xl:'q',yl:'AC',curves:[{f:AC,c:cur,a:4.5,b:120},{f:t=>0.5*t+20,c:mu,d:[6,5],w:1.5}],points:[{x:q,y:AC(q),c:mk}]});
+  $('roAC').innerHTML=`AC(${q}) = <b>${fmt(AC(q))}</b><br>500/q = ${fmt(500/q)} (fixed cost per unit)<br>Gap to asymptote y = 0.5q + 20: ${fmt(500/q)}`;
+}
+$('acq').addEventListener('input',drawAC);
+function drawEl(){
+  const p=+$('elp').value; $('elpv').textContent=p; const q=100-2*p, E=-2*p/q, Rv=p*q, cur=css('--curve'), mk=css('--mark');
+  plot('cvEl',{x0:0,x1:50,y0:0,y1:1400,xl:'p',yl:'Revenue',curves:[{f:t=>t*(100-2*t),c:cur}],points:[{x:p,y:Rv,c:mk}]});
+  const cls=Math.abs(Math.abs(E)-1)<1e-9?'unit-elastic':(Math.abs(E)>1?'elastic':'inelastic');
+  $('roEl').innerHTML=`q = ${fmt(q,1)}, revenue = <b>${fmt(Rv,1)}</b><br>E = ${fmt(E)} → <b>${cls}</b><br>A small price rise ${cls==='elastic'?'<span class="bad">lowers</span>':cls==='inelastic'?'<span class="good">raises</span>':'leaves unchanged'} revenue`;
+}
+$('elp').addEventListener('input',drawEl);
+function drawTay(){
+  const k=+$('tf').value, a=+$('tx0').value; $('tx0v').textContent=fmt(a);
+  const F=[[Math.exp,Math.exp,Math.exp],[t=>Math.log(1+t),t=>1/(1+t),t=>-1/((1+t)**2)],[t=>1/(1-t),t=>1/((1-t)**2),t=>2/((1-t)**3)]][k];
+  const f0=F[0](a),f1=F[1](a),f2=F[2](a), T1=t=>f0+f1*(t-a), T2=t=>f0+f1*(t-a)+f2/2*(t-a)**2;
+  const lo=[-2,-0.95,-1.5][k], hi=[2,2,0.9][k];
+  let L=a,R=a; for(let t=a;t>=lo;t-=0.001){if(Math.abs(F[0](t)-T2(t))<0.01)L=t;else break;} for(let t=a;t<=hi;t+=0.001){if(Math.abs(F[0](t)-T2(t))<0.01)R=t;else break;}
+  const ys=[[0,6],[-3,1.5],[0,10]][k], ink=css('--ink'), cur=css('--curve'), mk=css('--mark'), ok=css('--ok');
+  plot('cvTay',{x0:lo,x1:hi,y0:ys[0],y1:ys[1],xl:'x',yl:'y',fills:[{c:ok,a:0.15,poly:[[L,ys[0]],[R,ys[0]],[R,ys[1]],[L,ys[1]]]}],curves:[{f:F[0],c:ink,w:3},{f:T1,c:cur,d:[6,4]},{f:T2,c:mk}],points:[{x:a,y:f0,c:ink}]});
+  $('roTay').innerHTML=`|f − T₂| &lt; 0.01 on <b>[${fmt(L,3)}, ${fmt(R,3)}]</b><br>Width: ${fmt(R-L,3)}<br><span class="note">Black: f · Blue dashed: T₁ · Pink: T₂ · Green band: valid interval</span>`;
+}
+['tf','tx0'].forEach(id=>$(id).addEventListener('input',drawTay));
+function drawSur(){
+  const c=+$('ceil').value; $('ceilv').textContent=c>=60?'none':c; const cur=css('--curve'), mk=css('--mark'), ok=css('--ok'), mu=css('--muted');
+  const D=q=>100-q, S=q=>20+q, qs=40, ps=60; let fills, txt;
+  if(c>=60){ fills=[{c:cur,poly:[[0,100],[qs,ps],[0,ps]]},{c:ok,poly:[[0,20],[qs,ps],[0,ps]]}];
+    txt=`Equilibrium: q* = 40, p* = 60<br>CS = ∫₀⁴⁰ (100 − q − 60) dq = <b>800</b><br>PS = ∫₀⁴⁰ (60 − 20 − q) dq = <b>800</b><br>Total = 1600`; }
+  else { const q=c-20, cs=(100-D(q))*q/2+(D(q)-c)*q, ps2=(c-20)*q/2, dwl=1600-cs-ps2;
+    fills=[{c:cur,poly:[[0,100],[q,D(q)],[q,c],[0,c]]},{c:ok,poly:[[0,20],[q,c],[0,c]]},{c:mk,a:0.35,poly:[[q,D(q)],[qs,ps],[q,S(q)]]}];
+    txt=`Ceiling at ${c}: quantity traded q = ${q}<br>CS = <b>${fmt(cs,0)}</b>, PS = <b>${fmt(ps2,0)}</b><br>Deadweight loss = <b><span class="bad">${fmt(dwl,0)}</span></b>`; }
+  plot('cvSur',{x0:0,x1:80,y0:0,y1:100,xl:'q',yl:'p',fills,curves:[{f:D,c:cur},{f:S,c:ok}].concat(c<60?[{f:()=>c,c:mu,d:[5,4],w:1.5}]:[])});
+  $('roSur').innerHTML=txt+'<br><span class="note">Blue: consumer surplus · Green: producer surplus'+(c<60?' · Pink: deadweight loss':'')+'</span>';
+}
+$('ceil').addEventListener('input',drawSur);
+function drawRie(){
+  const n=+$('rn').value, m=+$('rm').value; $('rnv').textContent=n; const f=t=>t*t, dx=2/n; let sum=0, fills=[];
+  for(let i=0;i<n;i++){const xl=i*dx, xs=m===0?xl:m===1?xl+dx:xl+dx/2, hgt=f(xs); sum+=hgt*dx; fills.push({c:css('--curve'),a:0.22,poly:[[xl,0],[xl+dx,0],[xl+dx,hgt],[xl,hgt]]});}
+  plot('cvRie',{x0:0,x1:2.1,y0:0,y1:4.4,xl:'x',yl:'y',fills,curves:[{f,c:css('--ink'),a:0,b:2}]});
+  const ex=8/3; $('roRie').innerHTML=`Sum = <b>${sum.toFixed(5)}</b><br>Exact (Barrow) = 8/3 ≈ 2.66667<br>Error = ${(sum-ex).toFixed(5)}`;
+}
+['rn','rm'].forEach(id=>$(id).addEventListener('input',drawRie));
+
+function drawMk(){
+  const l=+$('loy').value; $('loyv').textContent=Math.round(l*100)+'%';
+  const P=[[l,(1-l)/2,(1-l)/2],[0.10,0.80,0.10],[0.05,0.15,0.80]];
+  const step=v=>[0,1,2].map(j=>v[0]*P[0][j]+v[1]*P[1][j]+v[2]*P[2][j]);
+  let v=[0.40,0.35,0.25]; const hist=[v];
+  for(let t=0;t<24;t++){v=step(v);hist.push(v);}
+  let w=v; for(let t=0;t<3000;t++) w=step(w);
+  const cols=[css('--curve'),css('--mark'),css('--ok')];
+  plot('cvMk',{x0:0,x1:24,y0:0.15,y1:0.5,xl:'month',yl:'share',curves:[0,1,2].map(k=>({f:t=>{const i=Math.min(23,Math.floor(t)),fr=t-i;return hist[i][k]*(1-fr)+hist[i+1][k]*fr;},c:cols[k]})),
+    labels:[0,1,2].map(k=>({t:'ABC'[k],x:24.2-1,y:hist[24][k]+0.02,c:cols[k]}))});
+  $('roMk').innerHTML=`After 24 months: A ${fmt(hist[24][0]*100,1)}%, B ${fmt(hist[24][1]*100,1)}%, C ${fmt(hist[24][2]*100,1)}%<br>Long run (eigenvector for λ = 1): <b>A ${fmt(w[0]*100,1)}%</b>, <b>B ${fmt(w[1]*100,1)}%</b>, <b>C ${fmt(w[2]*100,1)}%</b>`;
+}
+$('loy').addEventListener('input',drawMk);
+function drawQF(){
+  const a=+$('qa').value,b=+$('qb').value,c=+$('qc').value; $('qav').textContent=a;$('qbv').textContent=b;$('qcv').textContent=c;
+  const cv=$('cvQF'); const r=cv.getBoundingClientRect(), d=window.devicePixelRatio||1; cv.width=Math.round(r.width*d); cv.height=Math.round(r.height*d);
+  const x=cv.getContext('2d'), W=cv.width, H=cv.height, img=x.createImageData(W,H), S=2.2;
+  const pos=css('--curve'), neg=css('--mark'), bg=css('--panel');
+  const rgb=h=>{const m=h.replace('#','');return [0,2,4].map(i=>parseInt(m.substr(i,2),16));};
+  const P=rgb(pos), N=rgb(neg), B=rgb(bg);
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const X=(i/W*2-1)*S, Y=(1-j/H*2)*S*H/W, q=a*X*X+2*b*X*Y+c*Y*Y;
+    const lvl=Math.abs(q), band=(Math.floor(lvl/0.6)%2===0)?0.55:0.35, k=Math.min(1,lvl/4)*band+ (lvl<0.04?0:0.08), C=q>0?P:N, o=(j*W+i)*4;
+    for(let ch=0;ch<3;ch++) img.data[o+ch]=Math.round(B[ch]*(1-k)+C[ch]*k); img.data[o+3]=255;}
+  x.putImageData(img,0,0);
+  const tr=a+c, det=a*c-b*b, disc=Math.sqrt(Math.max(0,tr*tr/4-det)), l1=tr/2+disc, l2=tr/2-disc, e=1e-9;
+  let cls; if(l1>e&&l2>e)cls='positive definite (bowl)';else if(l1<-e&&l2<-e)cls='negative definite (dome)';else if(l1>e&&l2<-e)cls='indefinite (saddle)';else if(Math.abs(l1)<e&&Math.abs(l2)<e)cls='zero form';else cls=(l1>e||l2>e)?'positive semidefinite (valley)':'negative semidefinite (ridge)';
+  $('roQF').innerHTML=`Matrix [[${a}, ${b}], [${b}, ${c}]]<br>Eigenvalues: ${fmt(l1)}, ${fmt(l2)}<br>Leading minors: ${a}, ${fmt(det)}<br>The form is <b>${cls}</b><br><span class="note">Blue: Q &gt; 0 · Pink: Q &lt; 0 · Bands: level curves</span>`;
+}
+['qa','qb','qc'].forEach(id=>$(id).addEventListener('input',drawQF));
+function drawImp(){
+  const k=+$('impf').value, T=+$('impT').value; $('impTv').textContent=T;
+  const F=[t=>t, t=>(1-Math.exp(-0.05*t))/0.05, t=>1-1/(1+t), t=>Math.log(1+t)][k], lim=[null,20,1,null][k];
+  const y1=[200,25,1.3,6][k], cur=css('--curve'), mk=css('--mark'), mu=css('--muted');
+  plot('cvImp',{x0:0,x1:200,y0:0,y1,xl:'T',yl:'∫₀ᵀ R',curves:[{f:F,c:cur}].concat(lim?[{f:()=>lim,c:mu,d:[6,5],w:1.5}]:[]),points:[{x:T,y:F(T),c:mk}]});
+  $('roImp').innerHTML=`∫₀^${T} R(t) dt = <b>${fmt(F(T),3)}</b><br>${lim?`<span class="good">Converges to ${lim}</span>`:'<span class="bad">Diverges: grows without bound</span>'}`;
+}
+['impf','impT'].forEach(id=>$(id).addEventListener('input',drawImp));
+let mcSeed=12345; const rnd=()=>{mcSeed=(mcSeed*1664525+1013904223)%4294967296; return mcSeed/4294967296;};
+function drawMC(newSample){
+  if(newSample) mcSeed=Math.floor(Math.random()*4294967296);
+  const N=+$('mcN').value, saved=mcSeed; let sum=0; const pts=[];
+  for(let i=0;i<N;i++){const X=rnd(),Y=rnd(),f=X*X+Y*Y; sum+=f; if(i<1500) pts.push([X,Y,f]);}
+  mcSeed=saved;
+  const {x,w,h}=setup($('cvMC')); const m=20, Sz=Math.min(w,h)-2*m, ox=(w-Sz)/2;
+  x.clearRect(0,0,w,h); x.strokeStyle=css('--line'); x.strokeRect(ox,m,Sz,Sz);
+  const c1=css('--curve'), c2=css('--mark');
+  pts.forEach(p=>{x.fillStyle=p[2]>1?c2:c1; x.globalAlpha=0.35+0.3*p[2]/2; x.beginPath(); x.arc(ox+p[0]*Sz,m+(1-p[1])*Sz,2,0,7); x.fill();}); x.globalAlpha=1;
+  const est=sum/N, ex=2/3;
+  $('roMC').innerHTML=`Estimate: <b>${est.toFixed(5)}</b><br>Exact (Fubini) = 2/3 ≈ 0.66667<br>Error = ${(est-ex).toFixed(5)}<br>Typical error scale ≈ ${fmt(0.42/Math.sqrt(N),4)} (∝ 1/√N)<br><span class="note">Showing up to 1,500 points</span>`;
+}
+$('mcN').addEventListener('input',()=>drawMC(false)); $('mcGo').addEventListener('click',()=>drawMC(true));
+function all(){drawL();drawC();drawR();drawE();drawInv();drawAC();drawEl();drawTay();drawSur();drawRie();drawMk();drawQF();drawImp();drawMC(false);}
+buildPrompt(); all();
+let to; window.addEventListener('resize',()=>{clearTimeout(to); to=setTimeout(all,120);});
+if(window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change',all);
+document.fonts && document.fonts.ready.then(all);
+})();
+</script>
+</body>
+</html>
